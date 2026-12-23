@@ -473,10 +473,13 @@
           </figure>
           <h4>What it does</h4>
           <ul>
-            <li><strong>PostgreSQL first</strong>, plus DuckDB, SQLite and Oracle Fusion (read-only SQL through a BI Publisher report you create once)</li>
+            <li><strong>PostgreSQL first</strong>, plus MySQL / MariaDB, Oracle, SQL Server (beta), DuckDB and SQLite</li>
+            <li><strong>Oracle Fusion as plain SQL</strong>: read-only, through a BI Publisher report the app can create for you, with the BI Publisher catalog to browse and run data models</li>
             <li><strong>dbt in its own window</strong>: live status for every model and test, lineage down to the column, saved jobs and Git</li>
             <li><strong>Production is read-only</strong> until you unlock it for ten minutes, enforced by the server; writes can be dry-run inside <code>BEGIN … ROLLBACK</code>; an <code>UPDATE</code> with no <code>WHERE</code> asks first</li>
             <li><strong>Export anywhere</strong>: CSV, real <code>.xlsx</code>, JSON, SQL — or straight into a table on another connection (PostgreSQL → DuckDB)</li>
+            <li><strong>One script, several connections</strong>: a combined result, and a confirmation for each production one</li>
+            <li><strong>Local history</strong>: compare any script with its earlier versions and restore them</li>
             <li><strong>No starting over</strong>: opens DBeaver projects in place, and shares connections through the project folder without ever sharing passwords</li>
             <li><strong>Local first</strong>: no account, no telemetry, no cloud service</li>
           </ul>
@@ -494,12 +497,12 @@
             <figcaption>dbt in its own window, on the public jaffle_shop sample project. All screenshots use invented data.</figcaption>
           </figure>
           <p><a href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" target="_blank" rel="noopener">Download the latest release →</a> (macOS Apple silicon · Windows x64)</p>
-          <div class="tags"><span class="tag hot">TypeScript</span><span class="tag">Tauri</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">DuckDB</span><span class="tag">dbt</span></div>
+          <div class="tags"><span class="tag hot">TypeScript</span><span class="tag">Tauri</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">DuckDB</span><span class="tag">dbt</span></div>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="label" data-i18n="l2.l1">macOS tooling</span><span class="label" data-i18n="l2.l2">Open source</span></div>
+        <div class="card-top"><span class="label" data-i18n="l2.l1">macOS tooling</span><span class="label" data-i18n="l2.l2">Unofficial</span></div>
         <h3 class="h3" data-i18n="l2.t">Publisher templates on a Mac</h3>
         <p data-i18n="l2.d">Design and preview Oracle BI Publisher RTF templates natively on macOS. No Windows virtual machine.</p>
         <button class="card-more" data-detail="dl2" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
