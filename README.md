@@ -3,28 +3,27 @@
 Portfolio personal. Estático, sin build, sin dependencias.
 
 ```
-index.html     ← contenido (inglés como fallback) y casos de estudio
-styles.css     ← tema claro/oscuro, layout
-i18n.js        ← todos los textos EN/ES
-app.js         ← idioma, tema, pestañas, modales, formulario
+index.html     ← estructura y textos en inglés (se lee aunque no haya JavaScript)
+styles.css     ← colores en :root y html[data-theme="dark"], maquetación, animaciones
+i18n.js        ← los textos, EN y ES con las mismas claves (menos el detalle de los proyectos)
+app.js         ← idioma, tema, menú del móvil, ventanas de detalle y tazas
+img/cafe/      ← las tazas; las que van sobre el color de página tienen versión -oscuro
+img/           ← capturas de SingularityDB
 og-image.png   ← imagen al compartir el enlace
-img/           ← capturas de SingularityDB (claro y oscuro)
 robots.txt, sitemap.xml ← SEO
 ```
 
 ## Antes de publicar
 
-1. **Formulario de contacto.** En `app.js`, busca `FORM_ENDPOINT`.
-   - Vacío (por defecto) → el formulario abre el cliente de correo del visitante con todo relleno. Funciona siempre, pero depende de que tenga mail configurado.
-   - Con endpoint → los mensajes te llegan al inbox. Crea un formulario gratis en [formspree.io](https://formspree.io) y pega la URL:
-     ```js
-     var FORM_ENDPOINT = "https://formspree.io/f/xxxxxxxx";
-     ```
-     El JS ya hace POST en JSON, valida los campos y tiene honeypot antispam. Si el POST falla, cae al mailto solo.
+1. **Números.** El 33 % y los 3 países están redactados como cifras del cliente, no como mérito propio directo. Revísalo si prefieres otra formulación.
+2. **Modo por defecto.** Claro. Se guarda la preferencia del visitante en `localStorage`.
+3. **Enlace en un idioma concreto.** Añade `?lang=es` o `?lang=en`.
 
-2. **Números.** El 33% y el "3 países" están redactados como cifras del cliente, no como mérito propio directo. Revísalo si prefieres otra formulación.
+## Contacto
 
-3. **Modo por defecto.** Claro. Se guarda la preferencia del visitante en `localStorage`.
+El formulario no envía nada por su cuenta: prepara el correo y lo abre en el programa
+de correo del visitante. El stack está en `index.html`, en `#stack`; en azul (`<strong>`), lo que
+mejor se domina. El botón del pie imprime en la consola el texto `egg.ticket` de `i18n.js`.
 
 ## Deploy — GitHub Pages
 
@@ -48,9 +47,14 @@ Dominio propio: Settings → Pages → Custom domain + `CNAME` en tu DNS.
 
 ## Personalización
 
-Todo el color y la tipografía sale de las variables en `:root` y
-`html[data-theme="dark"]`. Cambiar `--klein` cambia el acento de la página entera.
+Todo el color sale de las variables en `:root` y `html[data-theme="dark"]`.
+Ojo con `--page` y `--hero`: las sombras de las fotos llevan mezclado ese color,
+así que si los cambias hay que volver a generar las tazas de `img/cafe/`.
 
-Los modales de proyecto son `<div class="detail">` dentro de cada card:
-HTML estático (indexable por Google), clonado dentro de un `<dialog>` nativo al abrir.
-Para añadir un proyecto, duplica un `<article class="card">` y dale un `data-detail` nuevo.
+Para cambiar un texto, edítalo en `i18n.js` en los dos idiomas y, si es el inglés,
+también en `index.html`.
+
+El detalle de cada proyecto y herramienta es un `<dialog class="sheet">` al final de
+su sección, con el texto en los dos idiomas: un `<div lang="en">` y un `<div lang="es">`.
+Para añadir uno, duplica el `<dialog>` con un `id` nuevo (y sus títulos, `id-t` e `id-te`)
+y pon ese `id` en el `data-open` del botón que lo abre.

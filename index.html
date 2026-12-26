@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marc Talabán — Data, end to end</title>
-<meta name="description" content="Senior Data Engineer in Barcelona. I take data from raw ERP extract to the number someone makes a decision on: migrations, dbt warehouses, forecasting and the platform underneath.">
-<meta name="theme-color" content="#FDF6DD">
-<meta property="og:title" content="Marc Talabán — Data, end to end">
-<meta property="og:description" content="Migrations, dbt warehouses, forecasting, and the platform underneath. Barcelona.">
+<title>Marc Talabán · Senior data engineer</title>
+<meta name="description" content="Senior data engineer in Barcelona. I look after the whole route, from the ERP to the report: Oracle Fusion migrations, dbt warehouses, forecasting and the servers underneath.">
+<meta name="theme-color" content="#EFC04A">
+<meta property="og:title" content="Marc Talabán · Senior data engineer">
+<meta property="og:description" content="I'm Marc, a senior data engineer in Barcelona. By the time you pour your first coffee, your numbers are ready.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://marctalaban.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://marctalaban.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marc Talabán — Data, end to end">
-<meta name="twitter:description" content="Migrations, dbt warehouses, forecasting, and the platform underneath.">
+<meta name="twitter:title" content="Marc Talabán · Senior data engineer">
+<meta name="twitter:description" content="I'm Marc, a senior data engineer in Barcelona. By the time you pour your first coffee, your numbers are ready.">
 <meta name="twitter:image" content="https://marctalaban.github.io/og-image.png">
 
 <!--
@@ -38,10 +38,10 @@
   └───────────────────────────────────────────────────────────────┘
 -->
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FDF6DD'/%3E%3Cpath d='M8 0c6 8-6 16 0 32h8c-6-16 6-24 0-32z' fill='%239E5F3E'/%3E%3Cpath d='M22 0c5 8-5 16 0 32h6c-5-16 5-24 0-32z' fill='%231E4FCC'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22 10l6-6' stroke='%231E4FCC' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='14.5' cy='17.5' r='13' fill='%231E4FCC'/%3E%3Ccircle cx='14.5' cy='17.5' r='10' fill='%23AE7443'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..900,0..100,0..1&family=Instrument+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,100,1&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
 
 <link rel="canonical" href="https://marctalaban.github.io/">
 <script type="application/ld+json">
@@ -65,683 +65,726 @@
 
 <link rel="stylesheet" href="styles.css">
 <script>
-  /* Runs before first paint. Two jobs:
-     1. Mark the document as JS-capable. Everything the CSS hides for the
-        interactive version (collapsed panels, modal-only detail blocks,
-        fade-in reveals) is scoped to html.js — so if this script never
-        runs, the page degrades into a plain, fully readable document.
-     2. Apply the saved theme, so a dark-mode visitor never sees a cream flash. */
+  /* Antes del primer pintado: avisa de que hay JavaScript (sin él, el menú
+     se ve entero y no hay botones que no harían nada) y pone el tema guardado. */
   document.documentElement.classList.add("js");
   try {
     var _t = localStorage.getItem("mt-theme");
     if (_t === "dark" || _t === "light") document.documentElement.setAttribute("data-theme", _t);
   } catch (e) {}
-
-  /* Failsafe. Marking the page as JS-capable hides the scroll-reveal sections
-     until app.js fades them in. If app.js never arrives — 404, network stall,
-     blocked script — nobody would ever un-hide them and the page would look
-     empty. app.js sets data-app-ready as its first statement; if that hasn't
-     happened in 3s, show everything and forget the animation. */
-  setTimeout(function () {
-    if (document.documentElement.getAttribute("data-app-ready") !== "1") {
-      document.documentElement.classList.add("force-show");
-    }
-  }, 3000);
 </script>
 <script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
+<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
 
-<header class="masthead" id="masthead">
+<header class="masthead" id="top">
   <div class="wrap">
-    <a href="#top" class="label" style="letter-spacing:.2em">MT · Data Engineering</a>
-    <nav id="siteNav">
-      <a class="label" href="#pipeline" data-i18n="nav.scope">Scope</a>
-      <a class="label" href="#projects" data-i18n="nav.projects">Projects</a>
-      <a class="label" href="#lab" data-i18n="nav.lab">Lab</a>
-      <a class="label" href="#stack" data-i18n="nav.stack">Stack</a>
-      <a class="label nav-cta" href="#contact" data-i18n="nav.contact">Contact</a>
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / Cambiar idioma">
-        <span data-lang-opt="en">EN</span><span class="lang-sep">·</span><span data-lang-opt="es">ES</span>
-      </button>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-        <span class="toggle-label"></span>
-      </button>
+    <a class="brand" href="#top">Marc Talabán</a>
+    <nav class="nav" id="siteNav" aria-label="Main" data-i18n-label="nav.label">
+      <a href="#pipeline" data-i18n="nav.pipe">Process</a>
+      <a href="#stack">Stack</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#lab">SingularityDB</a>
+      <a href="#experience" data-i18n="nav.exp">Experience</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="https://www.linkedin.com/in/marctalaban">LinkedIn</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="tools">
+      <button class="tool" id="langToggle" type="button" data-i18n="lang.other" data-i18n-label="lang.label" aria-label="ES, ver en español">ES</button>
+      <button class="tool" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.200M12 19.300v2.200M2.5 12h2.200M19.3 12h2.200M5.2 5.200l1.6 1.600M17.2 17.200l1.6 1.600M18.8 5.200l-1.6 1.600M6.8 17.200l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg>
+      </button>
+      <button class="tool menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
+<main id="main">
+
+<section class="hero">
   <div class="wrap">
-    <h1 class="wordmark"><span>Marc</span> <span>Talabán</span></h1>
-
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="lede" data-i18n="hero.lede">I take data from a raw ERP extract to the number someone actually makes a decision on — and I own every layer in between.</p>
-        <p class="muted" data-i18n="hero.sub">Senior Data Engineer and consultant, Barcelona. Migrations from Navision to Oracle Cloud Fusion, warehouses in dbt and PostgreSQL, forecasting for large organisations, and the servers and cloud keeping it all running at 06:00. After hours, I build the tools I wish I'd had.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#contact" data-i18n="hero.cta1">Start a conversation</a>
-          <a class="btn btn-ghost" href="#projects" data-i18n="hero.cta2">See the work</a>
-        </div>
-        <div class="hero-meta">
-          <span class="label" data-i18n="hero.m1">Open to consulting</span>
-          <span class="label" data-i18n="hero.m2">UK · US · ES projects</span>
-          <span class="label" data-i18n="hero.m3">ES / CA / EN</span>
-        </div>
-      </div>
-
-      <div class="cover">
-        <svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path class="band" fill="var(--saffron)" d="M0,0 H108 C86,120 58,200 84,300 C110,400 96,500 62,600 H0 Z"/>
-          <path class="band" fill="var(--clay)" d="M108,0 H272 C250,110 214,170 208,250 C202,330 254,410 254,480 C254,530 246,570 240,600 H62 C96,500 110,400 84,300 C58,200 86,120 108,0 Z"/>
-          <path class="band" fill="var(--band-ink)" d="M272,0 H316 V600 H240 C246,570 254,530 254,480 C254,410 202,330 208,250 C214,170 250,110 272,0 Z"/>
-          <path class="band" fill="var(--klein)" d="M316,0 H392 C374,90 404,180 386,270 C368,360 398,480 380,600 H316 Z"/>
-          <path class="band" fill="var(--klein)" d="M408,0 H452 C434,110 464,190 446,300 C428,410 458,500 440,600 H396 C414,500 384,410 402,300 C420,190 390,110 408,0 Z"/>
-          <path class="band" fill="var(--klein)" d="M470,0 H500 V600 H466 C484,490 454,400 472,290 C490,180 460,110 470,0 Z"/>
-        </svg>
-        <span class="cover-caption" data-i18n="hero.fig">Fig. 1 — a pipeline, in the abstract</span>
+    <div class="hero-copy">
+      <h1 data-i18n-html="hero.title">Freshly<br>brewed data.</h1>
+      <p data-i18n="hero.sub">I'm Marc, a senior data engineer in Barcelona. By the time you pour your first coffee, your numbers are ready.</p>
+      <div class="actions">
+        <a class="btn" href="#contact" data-i18n="hero.cta1">Let's talk</a>
+        <a class="link" href="#projects" data-i18n="hero.cta2">See projects</a>
       </div>
     </div>
+      <img class="hero-img claro" src="img/cafe/cafe.webp" width="1920" height="1080" alt="Fifteen cups of coffee seen from above, in columns that grow like a bar chart, from black coffee to latte" data-i18n-alt="hero.alt" loading="lazy">
+      <img class="hero-img oscuro" src="img/cafe/cafe-oscuro.webp" width="1920" height="1080" alt="Fifteen cups of coffee seen from above, in columns that grow like a bar chart, from black coffee to latte" data-i18n-alt="hero.alt" loading="lazy">
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
-<section class="section reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="stats.title">The short<br>version</h2>
-      <p class="lede" data-i18n="stats.lede">Four numbers I can defend in a room full of people who will check them.</p>
+<section class="sec wrap menu-grid">
+    <div class="menu-copy">
+      <h2 data-i18n="menu.title">The menu</h2>
+      <p class="lede" data-i18n="menu.lede">Four numbers I can defend in a room full of people who are going to check them.</p>
+      <img class="claro" src="img/cafe/carta.webp" width="760" height="760" alt="A cup of black coffee on a blue saucer, seen from above" data-i18n-alt="menu.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/carta-oscuro.webp" width="760" height="760" alt="A cup of black coffee on a blue saucer, seen from above" data-i18n-alt="menu.alt" loading="lazy">
     </div>
-    <div class="stats">
-      <div class="stat">
-        <span class="fig">33%</span>
-        <p data-i18n="stats.1">Revenue growth reported by a client in under three years, running on the analytics platform I designed and built — down to profitability per employee.</p>
-      </div>
-      <div class="stat">
-        <span class="fig">5+</span>
-        <p data-i18n="stats.2">Source systems modelled into a single warehouse: Oracle Fusion, Navision, Sage, NetSuite, and whatever gets acquired next.</p>
-      </div>
-      <div class="stat">
-        <span class="fig">2×</span>
-        <p data-i18n="stats.3">Faster reporting after restructuring the models underneath it. Same answers, half the wait, a fraction of the disk.</p>
-      </div>
-      <div class="stat">
-        <span class="fig">3</span>
-        <p data-i18n="stats.4">Countries live on migrations I ran end to end, across entities with different data, tax rules and definitions of "the same" customer.</p>
-      </div>
-    </div>
-  </div>
+    <ul class="prices">
+      <li>
+        <div><h3 data-i18n="m1.t">House growth</h3><span class="dots" aria-hidden="true"></span><strong class="price" data-i18n="m1.n">33%</strong></div>
+        <p data-i18n="m1.d">How much a client's revenue grew in under three years, deciding on the platform I designed and built.</p>
+      </li>
+      <li>
+        <div><h3 data-i18n="m2.t">Blend of origins</h3><span class="dots" aria-hidden="true"></span><strong class="price" data-i18n="m2.n">5+</strong></div>
+        <p data-i18n="m2.d">Oracle Fusion, Navision, Sage, NetSuite and whatever gets bought next, in a single warehouse.</p>
+      </li>
+      <li>
+        <div><h3 data-i18n="m3.t">Express reporting</h3><span class="dots" aria-hidden="true"></span><strong class="price" data-i18n="m3.n">×2</strong></div>
+        <p data-i18n="m3.d">The same answers in half the time, after rebuilding the models underneath.</p>
+      </li>
+      <li>
+        <div><h3 data-i18n="m4.t">Imported migrations</h3><span class="dots" aria-hidden="true"></span><strong class="price" data-i18n="m4.n">3</strong></div>
+        <p data-i18n="m4.d">Countries live on projects I ran from start to finish, each with its own tax rules.</p>
+      </li>
+    </ul>
 </section>
 
-<!-- ============ PIPELINE ============ -->
-<section class="section reveal" id="pipeline">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="pipe.title">Where I sit<br>in the stack</h2>
-      <p class="lede" data-i18n="pipe.lede">Most people own one stage of this. I've had to own all of them — usually because the project needed someone to. Pick a stage.</p>
-    </div>
-
-    <div class="pipe-tabs" role="tablist" aria-label="Pipeline stages">
-      <button class="pipe-tab" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="true" data-i18n="pipe.tab1">01 — Source</button>
-      <button class="pipe-tab" role="tab" id="tab-move" aria-controls="panel-move" aria-selected="false" data-i18n="pipe.tab2">02 — Move</button>
-      <button class="pipe-tab" role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" data-i18n="pipe.tab3">03 — Model</button>
-      <button class="pipe-tab" role="tab" id="tab-serve" aria-controls="panel-serve" aria-selected="false" data-i18n="pipe.tab4">04 — Serve</button>
-      <button class="pipe-tab" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" data-i18n="pipe.tab5">05 — Keep it alive</button>
-      <button class="pipe-tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" data-i18n="pipe.tab6">06 — People</button>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source">
-      <div>
-        <span class="pipe-role" data-i18n="pipe.source.role">Understanding the source</span>
-        <h3 class="h3" data-i18n="pipe.source.h">Nobody documents the ERP. So I read it.</h3>
-        <p data-i18n="pipe.source.p">Before any pipeline exists, someone has to work out what the data actually means: which flag marks a cancelled line, why two customers share a tax ID, which field finance trusts and which one they quietly ignore. I do that part with the functional team, in their language, and write it down.</p>
-      </div>
-      <ul class="pipe-list">
-        <li>Oracle Fusion — TCA, AP/AR, GL, inventory</li>
-        <li>Navision, Sage, NetSuite, flat exports</li>
-        <li>BI Publisher &amp; OTBI extracts, BICC</li>
-        <li>REST and SOAP web services</li>
-        <li data-i18n="li.profiling">Data profiling before promises</li>
-      </ul>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-move" aria-labelledby="tab-move" hidden>
-      <div>
-        <span class="pipe-role" data-i18n="pipe.move.role">Ingestion &amp; migration</span>
-        <h3 class="h3" data-i18n="pipe.move.h">Python that survives being run twice.</h3>
-        <p data-i18n="pipe.move.p">Loads fail. Networks drop mid-batch. Someone re-sends a corrected file at 19:00 the day before cutover. Every pipeline I write assumes that: state lives in PostgreSQL, so a rerun repeats nothing and skips nothing, and the error report is readable by the person who has to fix the data.</p>
-      </div>
-      <ul class="pipe-list">
-        <li>Python — requests, zeep, pandas</li>
-        <li>Idempotency ledger in PostgreSQL</li>
-        <li data-i18n="li.loaders">Custom loaders replacing standard FBDI templates</li>
-        <li data-i18n="li.validation">Validation before load, not after</li>
-        <li data-i18n="li.rejects">Rejects that a functional consultant can act on</li>
-      </ul>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-model" aria-labelledby="tab-model" hidden>
-      <div>
-        <span class="pipe-role" data-i18n="pipe.model.role">Modelling</span>
-        <h3 class="h3" data-i18n="pipe.model.h">dbt, and the discipline that comes with it.</h3>
-        <p data-i18n="pipe.model.p">Medallion architecture on PostgreSQL: raw preserved, an intermediate layer that's conformed and tested, and a star schema at the top that a business user can query without a translator. Incremental models with merge strategies where full rebuilds stop being affordable — which is sooner than most teams expect.</p>
-      </div>
-      <ul class="pipe-list">
-        <li>dbt Core &amp; dbt Cloud — models, tests, docs</li>
-        <li data-i18n="li.jinja">Jinja macros for the patterns that repeat</li>
-        <li>Advanced SQL &amp; PostgreSQL tuning</li>
-        <li data-i18n="li.keys">Facts, dimensions, surrogate &amp; composite keys</li>
-        <li>Incremental + merge, snapshots, lineage</li>
-      </ul>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-serve" aria-labelledby="tab-serve" hidden>
-      <div>
-        <span class="pipe-role" data-i18n="pipe.serve.role">Reporting &amp; planning</span>
-        <h3 class="h3" data-i18n="pipe.serve.h">The layer people actually look at.</h3>
-        <p data-i18n="pipe.serve.p">A dashboard is a user interface, and most of them are badly designed. I build around the decision being made — cash collection, stock cover, project margin — not around whichever chart type looked good in the demo. Forecasting sits here too: modelled in the warehouse, versioned, and comparable against actuals.</p>
-      </div>
-      <ul class="pipe-list">
-        <li>Power BI — models, DAX, .pbip in Git</li>
-        <li>OTBI &amp; BI Publisher</li>
-        <li>Jedox planning &amp; forecasting</li>
-        <li data-i18n="li.variance">Forecast vs actual variance tracking</li>
-        <li data-i18n="li.distribution">Scheduled distribution to people, not portals</li>
-      </ul>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-run" aria-labelledby="tab-run" hidden>
-      <div>
-        <span class="pipe-role" data-i18n="pipe.run.role">Platform &amp; IT</span>
-        <h3 class="h3" data-i18n="pipe.run.h">Whoever builds it should be able to keep it up.</h3>
-        <p data-i18n="pipe.run.p">Servers, scheduling, deployments, access, backups, the cron job nobody remembers writing. I'm comfortable on the infrastructure side of the line, which means a broken load at 06:00 doesn't wait for a ticket to reach another team.</p>
-      </div>
-      <ul class="pipe-list">
-        <li>Linux servers &amp; shell scripting</li>
-        <li data-i18n="li.deploy">Azure &amp; Google Cloud — deploy and maintain</li>
-        <li>Git, environments, CI for dbt and .pbip</li>
-        <li>Power Automate &amp; SharePoint automation</li>
-        <li data-i18n="li.monitoring">Monitoring, alerting, cost sanity</li>
-      </ul>
-    </div>
-
-    <div class="pipe-panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
-      <div>
-        <span class="pipe-role" data-i18n="pipe.people.role">Delivery &amp; leadership</span>
-        <h3 class="h3" data-i18n="pipe.people.h">The hardest layer is the one with people in it.</h3>
-        <p data-i18n="pipe.people.p">I lead small teams, and I'm the one in the room when a solution has to be defended in front of a client's management. I'd rather spend an hour aligning on what the number means than a month building the wrong one — and I'll tell a stakeholder when their request is a bad idea, with the alternative already drafted.</p>
-      </div>
-      <ul class="pipe-list">
-        <li data-i18n="li.teams">Leading small delivery teams</li>
-        <li data-i18n="li.reqs">Requirements straight from the business</li>
-        <li data-i18n="li.design">Solution design, presented and defended</li>
-        <li data-i18n="li.docs">Documentation people outside the team can read</li>
-        <li data-i18n="li.langs">Working languages: ES, CA, EN</li>
-      </ul>
-    </div>
-  </div>
+<section class="sec wrap" id="pipeline">
+  <div class="intro"><h2 data-i18n="pipe.title">From bean to cup</h2><p class="lede" data-i18n="pipe.lede">Most people look after one part. I look after the whole route, from the ERP to the report.</p></div>
+  <ol class="cups steps">
+    <li>
+      <img class="claro" src="img/cafe/paso1.webp" width="520" height="580" alt="A cup full of coffee beans, seen from above" data-i18n-alt="p1.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/paso1-oscuro.webp" width="520" height="580" alt="A cup full of coffee beans, seen from above" data-i18n-alt="p1.alt" loading="lazy">
+      <div><h3 data-i18n="p1.t">Bean</h3><p data-i18n="p1.d">Nobody documents the ERP, so I read it. I find out what each field means before I promise anything.</p><p class="tag">Oracle Fusion, Navision, Sage</p></div>
+    </li>
+    <li>
+      <img class="claro" src="img/cafe/paso2.webp" width="520" height="580" alt="The same cup, full of ground coffee" data-i18n-alt="p2.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/paso2-oscuro.webp" width="520" height="580" alt="The same cup, full of ground coffee" data-i18n-alt="p2.alt" loading="lazy">
+      <div><h3 data-i18n="p2.t">Grind</h3><p data-i18n="p2.d">Python loads you can run twice without duplicating anything, and that validate before they send.</p><p class="tag">Python, SOAP, PostgreSQL</p></div>
+    </li>
+    <li>
+      <img class="claro" src="img/cafe/paso3.webp" width="520" height="580" alt="The same cup with a paper filter and the coffee inside" data-i18n-alt="p3.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/paso3-oscuro.webp" width="520" height="580" alt="The same cup with a paper filter and the coffee inside" data-i18n-alt="p3.alt" loading="lazy">
+      <div><h3 data-i18n="p3.t">Filter</h3><p data-i18n="p3.d">dbt models, tested and documented, so that every number has a single definition.</p><p class="tag">dbt, SQL</p></div>
+    </li>
+    <li>
+      <img class="claro" src="img/cafe/paso4.webp" width="520" height="580" alt="A blue cup with a finished latte" data-i18n-alt="p4.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/paso4-oscuro.webp" width="520" height="580" alt="A blue cup with a finished latte" data-i18n-alt="p4.alt" loading="lazy">
+      <div><h3 data-i18n="p4.t">Serve</h3><p data-i18n="p4.d">Reports designed for the decision someone has to make, ready before you arrive.</p><p class="tag">Power BI, Jedox</p></div>
+    </li>
+  </ol>
 </section>
 
-<!-- ============ PROJECTS ============ -->
-<section class="section reveal" id="projects">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="proj.title">Selected<br>projects</h2>
-      <p class="lede" data-i18n="proj.lede">Client names left out on purpose. Open any card for the detail — context, what I built, and what changed.</p>
-      <p class="en-only-note" data-i18n="proj.ennote">Los casos de estudio en detalle se mantienen en inglés, que es el idioma en el que se trabajan estos proyectos.</p>
-    </div>
+<section class="sec wrap" id="stack">
+  <div class="intro"><h2 data-i18n="stack.title">Behind the bar</h2><p class="lede" data-i18n="stack.lede">My stack, in the same order as the coffee. In blue, what I know best.</p></div>
+  <ul class="shelf">
+    <li><h3 data-i18n="p1.t">Bean</h3><p data-i18n="s1.d">Where the data comes from</p><p class="shelf-tools">Oracle Fusion, Navision, Sage, NetSuite</p></li>
+    <li><h3 data-i18n="p2.t">Grind</h3><p data-i18n="s2.d">How it gets in</p><p class="shelf-tools"><strong>Python</strong>, pandas, zeep, REST, SOAP</p></li>
+    <li><h3 data-i18n="p3.t">Filter</h3><p data-i18n="s3.d">How it gets modelled</p><p class="shelf-tools"><strong>dbt Core</strong>, <strong>dbt Cloud</strong>, <strong>PostgreSQL</strong>, SQL, Jinja, EXPLAIN</p></li>
+    <li><h3 data-i18n="p4.t">Serve</h3><p data-i18n="s4.d">What the business opens</p><p class="shelf-tools"><strong>Power BI</strong>, DAX, OTBI, BI Publisher, Jedox</p></li>
+    <li><h3 data-i18n="s5.t">The machine</h3><p data-i18n="s5.d">Where it runs, and who gets the alert</p><p class="shelf-tools"><strong>Linux</strong>, <strong>shell</strong>, Azure, Google Cloud, Git, GitHub Actions, Power Automate, SharePoint</p></li>
+    <li><h3 data-i18n="s6.t">Off the menu</h3><p data-i18n="s6.d">For the tools I build</p><p class="shelf-tools">Django, HTMX, FastAPI, React, TypeScript, Tauri, DuckDB, SQLite, Dagster, Claude</p></li>
+  </ul>
+</section>
 
+<section class="tinted" id="projects">
+  <div class="sec wrap stack">
+    <div class="intro"><h2 data-i18n="proj.title">House specials</h2><p class="lede" data-i18n="proj.lede">Client names are left out on purpose. Open any of them for the detail.</p></div>
     <div class="cards">
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c1.l1">Migration</span><span class="label" data-i18n="c1.l2">Multi-entity</span></div>
-        <h3 class="h3" data-i18n="c1.t">Navision to Oracle Cloud Fusion</h3>
-        <p data-i18n="c1.d">Full responsibility for the data side of the rollout — every object, every entity, every cutover rehearsal. Not a slice of it.</p>
-        <button class="card-more" data-detail="d1" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d1">
-          <span class="label">Migration · Oracle Cloud Fusion</span>
-          <h2>Owning the whole data migration</h2>
-          <p>On an ERP rollout, the data migration is usually split across whoever is free that week. On these projects it's mine, end to end: I'm accountable for what lands in Fusion and for whether the business recognises it on day one.</p>
-          <h4>Scope</h4>
-          <ul>
-            <li>Customers, sites, contacts and account relationships across the TCA model</li>
-            <li>Suppliers, items, price lists and organisation assignments</li>
-            <li>Open AP and AR, GL balances and opening positions</li>
-            <li>Cross-referencing legacy Navision keys to Fusion IDs, kept queryable after go-live</li>
-          </ul>
-          <h4>How it runs</h4>
-          <p>Each object has a load that validates first and writes second. State lives in PostgreSQL, so if a run dies halfway through 40,000 records, the next one continues instead of duplicating. Reconciliation queries compare Navision against Fusion after every rehearsal, so the gap list shrinks between cutovers instead of being rediscovered on the night.</p>
-          <div class="pullquote">A cutover weekend should feel like a checklist, not a rescue.</div>
-          <h4>Also handled</h4>
-          <ul>
-            <li>Flexfield configuration issues surfaced early, with the functional team</li>
-            <li>Country-specific normalisation between UK and US source data</li>
-            <li>Reconciliation packs the finance leads sign off on, in their own terms</li>
-          </ul>
-          <div class="tags"><span class="tag hot">Python</span><span class="tag">Oracle Fusion</span><span class="tag">SOAP / WSDL</span><span class="tag">PostgreSQL</span><span class="tag">Navision</span></div>
-        </div>
+      <article class="card card-klein">
+        <img src="img/cafe/migracion.webp" width="1200" height="800" alt="On the left, six mismatched cups in disorder; on the right, six identical cups in line" data-i18n-alt="c1.alt" loading="lazy">
+        <div class="card-copy"><h3 id="c1-t" data-i18n="c1.t">From Navision to Oracle Fusion</h3><p data-i18n="c1.d">The whole data side of the ERP change. I answer for what reaches Fusion, and for the business recognising it on day one.</p><button class="opener" type="button" id="d1-b" data-open="d1" aria-labelledby="d1-b c1-t" data-i18n="case.open">See the case</button></div>
       </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c2.l1">Tooling</span><span class="label" data-i18n="c2.l2">Reusable</span></div>
-        <h3 class="h3" data-i18n="c2.t">Replacing the standard loaders</h3>
-        <p data-i18n="c2.d">Oracle's out-of-the-box import tooling works. It just doesn't tell you why it failed. So I built the alternative.</p>
-        <button class="card-more" data-detail="d2" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d2">
-          <span class="label">Tooling · Built once, reused per rollout</span>
-          <h2>Migration apps, not migration scripts</h2>
-          <p>Standard spreadsheet-based import templates put the whole burden at the end: you fill in thousands of rows, submit, wait, and get back a rejection file that tells you a row failed without telling you what a human should do about it. On a rollout with several entities that cycle costs days.</p>
-          <h4>What the Python apps do instead</h4>
+      <article class="card card-clay">
+        <div class="comanda">
+          <p class="comanda-t" data-i18n="o.t">Customer order</p>
           <ul>
-            <li><strong>Validate before submitting</strong> — against the target's own metadata and lookups, so most errors never reach Oracle</li>
-            <li><strong>Track every record</strong> — an idempotency ledger means reruns are free and safe</li>
-            <li><strong>Explain failures in business language</strong> — "this customer has no billing site" beats a numeric error code</li>
-            <li><strong>Configure per entity</strong> — new country, new legal entity, new mapping file; the code doesn't change</li>
-            <li><strong>Survive the next project</strong> — the same tooling has been picked up on subsequent rollouts</li>
+            <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#14120E"/><path d="M9 9l8 8m0-8-8 8" stroke="#FDF6DD" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><strong data-i18n="o1.t">No billing site</strong><span data-i18n="o1.d">Add it and send again</span></span></li>
+            <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1E4FCC"/><path d="M7.5 13.5l3.8 3.7 7-7.7" stroke="#FDF6DD" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong data-i18n="o2.t">Validated before sending</strong><span data-i18n="o2.d">So the error hardly ever reaches Oracle</span></span></li>
+            <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#1E4FCC"/><path d="M7.5 13.5l3.8 3.7 7-7.7" stroke="#FDF6DD" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong data-i18n="o3.t">Safe to repeat</strong><span data-i18n="o3.d">Without duplicating anything</span></span></li>
           </ul>
-          <h4>Engineering constraints I hold myself to</h4>
-          <p>Stable public signatures, payloads that stay byte-identical unless there's a reason not to, and changes split into independent, reviewable changesets. Migration code gets read under pressure at 02:00 — it has to be boring.</p>
-          <div class="tags"><span class="tag hot">Python</span><span class="tag">zeep / SOAP</span><span class="tag">PostgreSQL</span><span class="tag">Idempotency</span></div>
         </div>
+        <div class="card-copy"><h3 id="c2-t" data-i18n="c2.t">Loads that explain the error</h3><p data-i18n="c2.d">Oracle tells you a row failed. My apps tell you why, in words that make sense to whoever has to fix it.</p><button class="opener" type="button" id="d2-b" data-open="d2" aria-labelledby="d2-b c2-t" data-i18n="case.open">See the case</button></div>
       </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c3.l1">Analytics</span><span class="label" data-i18n="c3.l2">Multi-year</span></div>
-        <h3 class="h3" data-i18n="c3.t">The platform behind a 33% lift</h3>
-        <p data-i18n="c3.d">Finance, AP/AR, warehouse, logistics and profitability per employee — one warehouse, one definition of each number.</p>
-        <button class="card-more" data-detail="d3" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d3">
-          <span class="label">Analytics platform · dbt + PostgreSQL</span>
-          <h2>From spreadsheets to a warehouse people trust</h2>
-          <p>The client's own reported figures put revenue growth at 33% in under three years. I won't claim a dashboard sold anything — but the decisions behind that number were made on models I designed and built, and before that they were being made on spreadsheets that disagreed with each other.</p>
-          <h4>What was built</h4>
-          <ul>
-            <li>A medallion warehouse in dbt over PostgreSQL: raw, conformed, star schema</li>
-            <li>Facts and dimensions covering finance, AP/AR, sales, warehouse and logistics</li>
-            <li>Profitability analysis down to project and employee level</li>
-            <li>Power BI and OTBI on top, with definitions documented and agreed once</li>
-          </ul>
-          <h4>The unglamorous half</h4>
-          <p>An intermediate layer materialised as views was forcing expensive multi-join queries to re-execute on every fact build, quietly eating disk and time. Rebuilt as incremental models with a merge strategy. Roughly 2× faster refreshes and a storage problem that stopped being a weekly conversation.</p>
-          <div class="pullquote">The win isn't the dashboard. It's that two departments finally quote the same figure.</div>
-          <div class="tags"><span class="tag hot">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span><span class="tag">Star schema</span><span class="tag">OTBI</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c4.l1">Planning</span><span class="label" data-i18n="c4.l2">Enterprise</span></div>
-        <h3 class="h3" data-i18n="c4.t">Forecasting at scale</h3>
-        <p data-i18n="c4.d">Forecast models for large organisations, built in the warehouse instead of in a spreadsheet nobody can audit.</p>
-        <button class="card-more" data-detail="d4" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d4">
-          <span class="label">Planning &amp; forecasting</span>
-          <h2>Forecasts you can argue with</h2>
-          <p>Most forecasting dies the same way: it lives in one workbook, on one laptop, with assumptions in someone's head. When the number is questioned, nobody can reconstruct how it was produced, so the discussion becomes about trust instead of about the business.</p>
-          <h4>The approach</h4>
-          <ul>
-            <li>Drivers and assumptions modelled as data, versioned like anything else</li>
-            <li>Forecast built on the same conformed layer as actuals — so they're comparable by construction</li>
-            <li>Variance tracked over time: not just what we expect, but how wrong we usually are</li>
-            <li>Delivered through Jedox and Power BI, with scenarios the business can run themselves</li>
-          </ul>
-          <p>The point isn't a more accurate number. It's a number whose logic can be opened, challenged and corrected in a meeting.</p>
-          <div class="tags"><span class="tag hot">Jedox</span><span class="tag">dbt</span><span class="tag">Power BI</span><span class="tag">SQL</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c5.l1">Platform</span><span class="label" data-i18n="c5.l2">IT</span></div>
-        <h3 class="h3" data-i18n="c5.t">Servers, cloud, and the 06:00 load</h3>
-        <p data-i18n="c5.d">Scheduling, deployments, monitoring and the scripts holding it together. I build it and I keep it running.</p>
-        <button class="card-more" data-detail="d5" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d5">
-          <span class="label">Platform &amp; operations</span>
-          <h2>The part that doesn't fit in a slide</h2>
-          <p>Data teams often stop at the model and hand the rest to IT. That handover is where most of the fragility lives. I work on both sides of it: the pipeline and the box it runs on.</p>
-          <h4>Day to day</h4>
-          <ul>
-            <li>Linux servers, shell scripting, scheduled jobs and the logs to prove they ran</li>
-            <li>Azure and Google Cloud — provisioning, deploying, maintaining, and watching the bill</li>
-            <li>Git workflows and environments for dbt projects and Power BI <code>.pbip</code></li>
-            <li>Power Automate and SharePoint for the internal flows nobody wants to do by hand</li>
-            <li>Alerting that reaches a person before it reaches a stakeholder</li>
-          </ul>
-          <div class="pullquote">If it can wake me up at 06:00, I want to be able to fix it at 06:05.</div>
-          <div class="tags"><span class="tag hot">Linux</span><span class="tag">Azure</span><span class="tag">GCP</span><span class="tag">Git</span><span class="tag">Power Automate</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="c6.l1">Automation</span><span class="label" data-i18n="c6.l2">Internal</span></div>
-        <h3 class="h3" data-i18n="c6.t">Killing the weekly manual export</h3>
-        <p data-i18n="c6.d">A PMO reporting pack that used to be assembled by hand, rebuilt as a flow that assembles itself.</p>
-        <button class="card-more" data-detail="d6" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="d6">
-          <span class="label">Automation · Internal tooling</span>
-          <h2>The reporting pack that builds itself</h2>
-          <p>Every organisation has one: a recurring report that someone rebuilds manually because it's "only an hour a week". It is never only an hour, and it breaks whenever that person is on holiday.</p>
-          <h4>What it does</h4>
-          <ul>
-            <li>Pulls project exports out of NetSuite on a schedule into SharePoint</li>
-            <li>Parses the files properly, including the quoted-field edge cases that break naive splitting</li>
-            <li>Groups projects through a mapping the PMO maintains themselves, without touching the flow</li>
-            <li>Applies RAG status rules consistently, so "amber" means the same thing to everyone</li>
-          </ul>
-          <p>Small project, disproportionate effect: the weekly status conversation starts from the data instead of from assembling it.</p>
-          <h4>What came next</h4>
-          <p>The flow did its job, and it also showed where Power Automate stops. Its successor is an internal web app in Django and HTMX: PostgreSQL with row-level security, dbt (bronze → silver → gold) feeding Power BI, orchestrated with Dagster.</p>
-          <div class="tags"><span class="tag hot">Power Automate</span><span class="tag">SharePoint</span><span class="tag">NetSuite</span><span class="tag">Django</span><span class="tag">Dagster</span></div>
-        </div>
-      </article>
-
     </div>
+    <ul class="more">
+      <li>
+        <h3><button class="opener" type="button" data-open="d7" data-i18n="c7.t">AI reads, code does the sums</button></h3>
+        <p data-i18n="c7.d">Scanned invoices, untidy lists, reports that have to add up. Claude reads what has no fixed format, and a script does the maths.</p>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </li>
+      <li>
+        <h3><button class="opener" type="button" data-open="d3" data-i18n="c3.t">One definition of every number</button></h3>
+        <p data-i18n="c3.d">Finance, warehouse, logistics and profitability per employee in one warehouse. Before that, decisions came from spreadsheets that contradicted each other.</p>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </li>
+      <li>
+        <h3><button class="opener" type="button" data-open="d4" data-i18n="c4.t">A forecast you can argue with</button></h3>
+        <p data-i18n="c4.d">A number whose logic you can open, discuss and correct in a meeting, with scenarios the business runs on its own.</p>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </li>
+      <li>
+        <h3><button class="opener" type="button" data-open="d5" data-i18n="c5.t">Servers, cloud and the 06:00 load</button></h3>
+        <p data-i18n="c5.d">I work on both sides: the pipeline and the machine it runs on. If it can wake me up at 06:00, I want to be able to fix it at 06:05.</p>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </li>
+      <li>
+        <h3><button class="opener" type="button" data-open="d6" data-i18n="c6.t">No more weekly manual export</button></h3>
+        <p data-i18n="c6.d">A PMO reporting pack that someone put together by hand every week, rebuilt as a flow that assembles itself.</p>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </li>
+    </ul>
+  </div>
+<dialog class="sheet" id="d1" aria-labelledby="d1-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Migration, Oracle Cloud Fusion</p>
+      <h2 id="d1-t">Owning the whole data migration</h2>
+      <p>On an ERP rollout, the data migration is usually split across whoever is free that week. On these projects it's mine, end to end: I'm accountable for what lands in Fusion and for whether the business recognises it on day one.</p>
+      <h3>Scope</h3>
+      <ul>
+        <li>Customers, sites, contacts and account relationships across the TCA model</li>
+        <li>Suppliers, items, price lists and organisation assignments</li>
+        <li>Open AP and AR, GL balances and opening positions</li>
+        <li>Cross-referencing legacy Navision keys to Fusion IDs, kept queryable after go-live</li>
+      </ul>
+      <h3>How it runs</h3>
+      <p>Each object has a load that validates first and writes second. State lives in PostgreSQL, so if a run dies halfway through 40,000 records, the next one continues instead of duplicating. Reconciliation queries compare Navision against Fusion after every rehearsal, so the gap list shrinks between cutovers instead of being rediscovered on the night.</p>
+      <p class="quote">A cutover weekend should feel like a checklist, not a rescue.</p>
+      <h3>Also handled</h3>
+      <ul>
+        <li>Flexfield configuration issues surfaced early, with the functional team</li>
+        <li>Country-specific normalisation between UK and US source data</li>
+        <li>Reconciliation packs the finance leads sign off on, in their own terms</li>
+      </ul>
+      <p class="tag">Python, Oracle Fusion, SOAP / WSDL, PostgreSQL, Navision</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Migración, Oracle Cloud Fusion</p>
+      <h2 id="d1-te">La migración de datos entera, a mi cargo</h2>
+      <p>En una implantación de ERP, la migración de datos suele repartirse entre quienes estén libres esa semana. En estos proyectos la llevo yo, de principio a fin: respondo de lo que llega a Fusion y de que el negocio lo reconozca el primer día.</p>
+      <h3>Alcance</h3>
+      <ul>
+        <li>Clientes, sites, contactos y relaciones entre cuentas en el modelo TCA</li>
+        <li>Proveedores, artículos, listas de precios y asignaciones a organizaciones</li>
+        <li>Partidas abiertas de AP y AR, saldos de GL y saldos de apertura</li>
+        <li>Correspondencia entre las claves de Navision y los ID de Fusion, que se puede seguir consultando después del go-live</li>
+      </ul>
+      <h3>Cómo funciona</h3>
+      <p>Cada objeto tiene una carga que primero valida y después escribe. El estado se guarda en PostgreSQL: si una ejecución se cae a mitad de 40.000 registros, la siguiente continúa en lugar de duplicar. Después de cada ensayo, unas consultas de conciliación comparan Navision con Fusion, y así la lista de diferencias se acorta de un cutover a otro en lugar de aparecer entera la última noche.</p>
+      <p class="quote">Un fin de semana de cutover debería parecerse a una checklist, no a un rescate.</p>
+      <h3>También a mi cargo</h3>
+      <ul>
+        <li>Problemas de configuración de flexfields, detectados pronto y junto al equipo funcional</li>
+        <li>Normalización por país de los datos de origen de Reino Unido y Estados Unidos</li>
+        <li>Informes de conciliación que los responsables de finanzas validan, escritos en sus términos</li>
+      </ul>
+      <p class="tag">Python, Oracle Fusion, SOAP / WSDL, PostgreSQL, Navision</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d2" aria-labelledby="d2-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Tooling, built once, reused per rollout</p>
+      <h2 id="d2-t">Migration apps, not migration scripts</h2>
+      <p>Standard spreadsheet-based import templates put the whole burden at the end: you fill in thousands of rows, submit, wait, and get back a rejection file that tells you a row failed without telling you what a human should do about it. On a rollout with several entities that cycle costs days.</p>
+      <h3>What the Python apps do instead</h3>
+      <ul>
+        <li><strong>Validate before submitting</strong> — against the target's own metadata and lookups, so most errors never reach Oracle</li>
+        <li><strong>Track every record</strong> — an idempotency ledger means reruns are free and safe</li>
+        <li><strong>Explain failures in business language</strong> — "this customer has no billing site" beats a numeric error code</li>
+        <li><strong>Configure per entity</strong> — new country, new legal entity, new mapping file; the code doesn't change</li>
+        <li><strong>Survive the next project</strong> — the same tooling has been picked up on subsequent rollouts</li>
+      </ul>
+      <h3>Engineering constraints I hold myself to</h3>
+      <p>Stable public signatures, payloads that stay byte-identical unless there's a reason not to, and changes split into independent, reviewable changesets. Migration code gets read under pressure at 02:00 — it has to be boring.</p>
+      <p class="tag">Python, zeep / SOAP, PostgreSQL, Idempotency</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Herramientas propias, reutilizadas en cada implantación</p>
+      <h2 id="d2-te">Apps de migración, no scripts de migración</h2>
+      <p>Las plantillas de importación en hoja de cálculo dejan todo el trabajo para el final: rellenas miles de filas, las envías, esperas y recibes un fichero de rechazos que te dice que una fila ha fallado, pero no qué tiene que hacer una persona para arreglarla. En una implantación con varias entidades, ese ciclo cuesta días.</p>
+      <h3>Qué hacen las apps en Python</h3>
+      <ul>
+        <li><strong>Validan antes de enviar</strong>, contra los metadatos y los lookups del propio destino, así que la mayoría de los errores no llega a Oracle</li>
+        <li><strong>Siguen cada registro</strong>: un registro de idempotencia permite repetir una carga sin coste ni riesgo</li>
+        <li><strong>Explican los fallos en el idioma del negocio</strong>: «este cliente no tiene site de facturación» sirve más que un código numérico</li>
+        <li><strong>Se configuran por entidad</strong>: país nuevo, sociedad nueva, otro fichero de mapeo; el código no cambia</li>
+        <li><strong>Sobreviven al proyecto</strong>: las mismas herramientas se han reutilizado en implantaciones posteriores</li>
+      </ul>
+      <h3>Las normas que me impongo</h3>
+      <p>Firmas públicas estables, payloads idénticos byte a byte salvo que haya un motivo para cambiarlos, y cambios separados en partes independientes que se puedan revisar. El código de migración se lee con presión y a las 02:00: tiene que ser aburrido.</p>
+      <p class="tag">Python, zeep / SOAP, PostgreSQL, idempotencia</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d3" aria-labelledby="d3-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Analytics platform, dbt + PostgreSQL</p>
+      <h2 id="d3-t">From spreadsheets to a warehouse people trust</h2>
+      <p>The client's own reported figures put revenue growth at 33% in under three years. I won't claim a dashboard sold anything — but the decisions behind that number were made on models I designed and built, and before that they were being made on spreadsheets that disagreed with each other.</p>
+      <h3>What was built</h3>
+      <ul>
+        <li>A medallion warehouse in dbt over PostgreSQL: raw, conformed, star schema</li>
+        <li>Facts and dimensions covering finance, AP/AR, sales, warehouse and logistics</li>
+        <li>Profitability analysis down to project and employee level</li>
+        <li>Power BI and OTBI on top, with definitions documented and agreed once</li>
+      </ul>
+      <h3>The unglamorous half</h3>
+      <p>An intermediate layer materialised as views was forcing expensive multi-join queries to re-execute on every fact build, quietly eating disk and time. Rebuilt as incremental models with a merge strategy. Roughly 2× faster refreshes and a storage problem that stopped being a weekly conversation.</p>
+      <p class="quote">The win isn't the dashboard. It's that two departments finally quote the same figure.</p>
+      <p class="tag">dbt, PostgreSQL, Power BI, Star schema, OTBI</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Plataforma de analítica, dbt + PostgreSQL</p>
+      <h2 id="d3-te">De las hojas de cálculo a un warehouse del que la gente se fía</h2>
+      <p>Según las cifras del propio cliente, su facturación creció un 33 % en menos de tres años. No voy a decir que un dashboard vendiera nada, pero las decisiones que hay detrás de ese número se tomaron sobre modelos que diseñé y construí. Antes se tomaban con hojas de cálculo que se contradecían.</p>
+      <h3>Qué se construyó</h3>
+      <ul>
+        <li>Un warehouse medallion en dbt sobre PostgreSQL: datos en bruto, datos unificados y esquema en estrella</li>
+        <li>Hechos y dimensiones de finanzas, AP/AR, ventas, almacén y logística</li>
+        <li>Análisis de rentabilidad hasta el nivel de proyecto y de empleado</li>
+        <li>Power BI y OTBI por encima, con las definiciones documentadas y acordadas una sola vez</li>
+      </ul>
+      <h3>La mitad menos vistosa</h3>
+      <p>Una capa intermedia materializada como vistas obligaba a repetir consultas caras, con muchos joins, en cada construcción de las tablas de hechos, y se iba comiendo disco y tiempo sin que nadie lo viera. La rehíce con modelos incrementales y estrategia merge. Los refrescos van más o menos el doble de rápido y el almacenamiento dejó de ser el tema de cada semana.</p>
+      <p class="quote">Lo que se gana no es el dashboard. Es que dos departamentos den por fin la misma cifra.</p>
+      <p class="tag">dbt, PostgreSQL, Power BI, esquema en estrella, OTBI</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d4" aria-labelledby="d4-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Planning &amp; forecasting</p>
+      <h2 id="d4-t">Forecasts you can argue with</h2>
+      <p>Most forecasting dies the same way: it lives in one workbook, on one laptop, with assumptions in someone's head. When the number is questioned, nobody can reconstruct how it was produced, so the discussion becomes about trust instead of about the business.</p>
+      <h3>The approach</h3>
+      <ul>
+        <li>Drivers and assumptions modelled as data, versioned like anything else</li>
+        <li>Forecast built on the same conformed layer as actuals — so they're comparable by construction</li>
+        <li>Variance tracked over time: not just what we expect, but how wrong we usually are</li>
+        <li>Delivered through Jedox and Power BI, with scenarios the business can run themselves</li>
+      </ul>
+      <p>The point isn't a more accurate number. It's a number whose logic can be opened, challenged and corrected in a meeting.</p>
+      <p class="tag">Jedox, dbt, Power BI, SQL</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Planificación y forecasting</p>
+      <h2 id="d4-te">Forecasts que se pueden discutir</h2>
+      <p>Casi todos los forecasts mueren igual: viven en un solo Excel, en un solo portátil, con los supuestos en la cabeza de alguien. Cuando se cuestiona el número, nadie puede reconstruir cómo salió, y se acaba hablando de confianza en lugar de hablar del negocio.</p>
+      <h3>El planteamiento</h3>
+      <ul>
+        <li>Drivers y supuestos modelados como datos, con sus versiones, como todo lo demás</li>
+        <li>El forecast se construye sobre la misma capa que los datos reales, así que son comparables desde el origen</li>
+        <li>Seguimiento de la desviación en el tiempo: qué esperamos y también cuánto nos solemos equivocar</li>
+        <li>Se entrega en Jedox y Power BI, con escenarios que el negocio puede lanzar por su cuenta</li>
+      </ul>
+      <p>El objetivo no es un número más exacto. Es un número cuya lógica se pueda abrir, cuestionar y corregir en una reunión.</p>
+      <p class="tag">Jedox, dbt, Power BI, SQL</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d5" aria-labelledby="d5-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Platform &amp; operations</p>
+      <h2 id="d5-t">The part that doesn't fit in a slide</h2>
+      <p>Data teams often stop at the model and hand the rest to IT. That handover is where most of the fragility lives. I work on both sides of it: the pipeline and the box it runs on.</p>
+      <h3>Day to day</h3>
+      <ul>
+        <li>Linux servers, shell scripting, scheduled jobs and the logs to prove they ran</li>
+        <li>Azure and Google Cloud — provisioning, deploying, maintaining, and watching the bill</li>
+        <li>Git workflows and environments for dbt projects and Power BI <code>.pbip</code></li>
+        <li>Power Automate and SharePoint for the internal flows nobody wants to do by hand</li>
+        <li>Alerting that reaches a person before it reaches a stakeholder</li>
+      </ul>
+      <p class="quote">If it can wake me up at 06:00, I want to be able to fix it at 06:05.</p>
+      <p class="tag">Linux, Azure, GCP, Git, Power Automate</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Plataforma y operaciones</p>
+      <h2 id="d5-te">La parte que no cabe en una diapositiva</h2>
+      <p>Muchos equipos de datos se quedan en el modelo y le pasan el resto a IT. En ese traspaso es donde más cosas se rompen. Yo trabajo a los dos lados: el pipeline y la máquina donde corre.</p>
+      <h3>El día a día</h3>
+      <ul>
+        <li>Servidores Linux, shell scripting, tareas programadas y los logs que demuestran que se ejecutaron</li>
+        <li>Azure y Google Cloud: aprovisionar, desplegar, mantener y vigilar la factura</li>
+        <li>Flujos de Git y entornos para proyectos de dbt y Power BI <code>.pbip</code></li>
+        <li>Power Automate y SharePoint para los flujos internos que nadie quiere hacer a mano</li>
+        <li>Alertas que llegan a una persona del equipo antes que al cliente</li>
+      </ul>
+      <p class="quote">Si puede despertarme a las 06:00, quiero poder arreglarlo a las 06:05.</p>
+      <p class="tag">Linux, Azure, GCP, Git, Power Automate</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d6" aria-labelledby="d6-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Automation, internal tooling</p>
+      <h2 id="d6-t">The reporting pack that builds itself</h2>
+      <p>Every organisation has one: a recurring report that someone rebuilds manually because it's "only an hour a week". It is never only an hour, and it breaks whenever that person is on holiday.</p>
+      <h3>What it does</h3>
+      <ul>
+        <li>Pulls project exports out of NetSuite on a schedule into SharePoint</li>
+        <li>Parses the files properly, including the quoted-field edge cases that break naive splitting</li>
+        <li>Groups projects through a mapping the PMO maintains themselves, without touching the flow</li>
+        <li>Applies RAG status rules consistently, so "amber" means the same thing to everyone</li>
+      </ul>
+      <p>Small project, disproportionate effect: the weekly status conversation starts from the data instead of from assembling it.</p>
+      <h3>What came next</h3>
+      <p>The flow did its job, and it also showed where Power Automate stops. Its successor is an internal web app in Django and HTMX: PostgreSQL with row-level security, dbt (bronze → silver → gold) feeding Power BI, orchestrated with Dagster.</p>
+      <p class="tag">Power Automate, SharePoint, NetSuite, Django, Dagster</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Automatización, herramientas internas</p>
+      <h2 id="d6-te">El pack de reporting que se monta solo</h2>
+      <p>Todas las empresas tienen uno: un informe periódico que alguien rehace a mano porque «solo es una hora a la semana». Nunca es solo una hora, y falla cada vez que esa persona se va de vacaciones.</p>
+      <h3>Qué hace</h3>
+      <ul>
+        <li>Saca de NetSuite los exports de proyectos, de forma programada, y los deja en SharePoint</li>
+        <li>Lee bien los ficheros, incluidos los campos entrecomillados que se rompen al separar por comas sin más</li>
+        <li>Agrupa los proyectos con un mapeo que mantiene la propia PMO, sin tocar el flujo</li>
+        <li>Aplica siempre las mismas reglas de estado RAG, para que «ámbar» signifique lo mismo para todos</li>
+      </ul>
+      <p>Un proyecto pequeño con un efecto desproporcionado: la reunión semanal de seguimiento empieza con los datos, no montándolos.</p>
+      <h3>Qué vino después</h3>
+      <p>El flujo cumplió, y también enseñó hasta dónde llega Power Automate. Su sucesora es una aplicación web interna en Django y HTMX: PostgreSQL con seguridad a nivel de fila, dbt (bronze → silver → gold) que alimenta Power BI, y Dagster para la orquestación.</p>
+      <p class="tag">Power Automate, SharePoint, NetSuite, Django, Dagster</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="d7" aria-labelledby="d7-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Applied AI, with the sums left to code</p>
+      <h2 id="d7-t">AI reads. Code does the sums.</h2>
+      <p>Some data work doesn't fit in a script: a scanned invoice, a list with its columns moved around, a status that has to be explained in two sentences. For that I use Claude, with instructions I prepare once and reuse. The AI doesn't do the sums. A script does, and anyone can read it and run it again.</p>
+      <h3>What I've built this way</h3>
+      <ul>
+        <li><strong>Reconciling two lists</strong>: compares what should be there with what is, and returns a colour-coded Excel: what matches, what is missing and which field differs</li>
+        <li><strong>Workbooks that explain themselves</strong>: turns a list with gaps into an Excel someone non-technical can complete, with the action for each row in plain words</li>
+        <li><strong>Invoices to Excel</strong>: a zip of PDFs, scanned receipts, Word and XML files becomes one breakdown with its taxes, checked against the total printed on each document</li>
+        <li><strong>Status report</strong>: four exports become a workbook with fixed RAG rules, five slides and a short email</li>
+      </ul>
+      <h3>The rules that don't move</h3>
+      <ul>
+        <li>If something can't be read with confidence, it stays empty and gets flagged</li>
+        <li>If a total doesn't match, the gap is shown, never forced</li>
+        <li>The original file is never touched</li>
+      </ul>
+      <p class="quote">I'd rather see a total that doesn't match than have the AI fix it for me.</p>
+      <h3>Instructions get tested too</h3>
+      <p>For the ones about loading data through an API, I ran the same made-up cases with and without the instructions, and another agent scored the answers without knowing which was which. It caught a real mistake: the instructions treated as safe a retry that could create duplicates. Now every retry checks first whether the record already exists.</p>
+      <p class="tag">Claude, Python, Excel</p>
+      </div>
+      <div lang="es">
+      <p class="tag">IA aplicada, con los cálculos en manos del código</p>
+      <h2 id="d7-te">La IA lee. El código hace las cuentas.</h2>
+      <p>Hay trabajo con datos que no cabe en un script: una factura escaneada, un listado con las columnas cambiadas de sitio, un estado que hay que explicar en dos frases. Para eso uso Claude, con instrucciones que preparo una vez y reutilizo. Los cálculos no los hace la IA. Los hace un script que cualquiera puede leer y volver a ejecutar.</p>
+      <h3>Lo que he montado así</h3>
+      <ul>
+        <li><strong>Conciliar dos listados</strong>: compara lo que debería haber con lo que hay y devuelve un Excel por colores: qué está, qué falta y qué campo difiere</li>
+        <li><strong>Excel que se explican solos</strong>: convierte un listado con huecos en un Excel que puede completar alguien sin perfil técnico, con la acción de cada fila en lenguaje normal</li>
+        <li><strong>Facturas a Excel</strong>: un zip con PDF, tickets escaneados, Word y XML se convierte en un solo desglose con sus impuestos, comprobado contra el total impreso en cada documento</li>
+        <li><strong>Informe de estado</strong>: cuatro exports se convierten en un Excel con reglas RAG fijas, cinco diapositivas y un correo corto</li>
+      </ul>
+      <h3>Las reglas que no se mueven</h3>
+      <ul>
+        <li>Si algo no se lee con seguridad, se queda vacío y se avisa</li>
+        <li>Si un total no cuadra, se enseña la diferencia; nunca se fuerza</li>
+        <li>El fichero original no se toca</li>
+      </ul>
+      <p class="quote">Prefiero ver un total que no cuadra a que la IA me lo arregle.</p>
+      <h3>Las instrucciones también se prueban</h3>
+      <p>Con las de cargar datos por API probé los mismos casos, inventados, con las instrucciones y sin ellas, y otro agente puntuó las respuestas sin saber cuál era cuál. Encontró un error de verdad: las instrucciones daban por seguro un reintento que podía crear duplicados. Ahora cada reintento comprueba antes si el registro ya existe.</p>
+      <p class="tag">Claude, Python, Excel</p>
+      </div>
+  </div>
+</dialog>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="lab-top">
+      <h2 data-i18n="lab.title">When a tool is missing, I build it.</h2>
+      <div>
+        <p class="lede" data-i18n="lab.d">SingularityDB is my SQL client. SQL, dbt and Git in one window, and production stays read-only until you prove you meant it.</p>
+        <div class="actions">
+          <a class="btn btn-saffron" href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" data-i18n="lab.cta">Download for Mac or Windows</a>
+          <button class="link" type="button" data-open="dl1" data-i18n="lab.more">See what it does</button>
+        </div>
+      </div>
+    </div>
+    <img class="shot" src="img/singularitydb-hero-dark.jpg" width="1440" height="900" alt="SingularityDB window with an SQL query and its results, using made-up data" data-i18n-alt="lab.alt" loading="lazy">
+    <p class="lede lab-rest" data-i18n="lab.rest">Three more, also built after hours.</p>
+    <ul class="tools-list">
+      <li><h3 id="l2-t" data-i18n="l2.t">Publisher templates on a Mac</h3><p class="tag" data-i18n="l2.l">Unofficial macOS tooling</p><p data-i18n="l2.d">Design and preview Oracle BI Publisher RTF templates natively on macOS. No Windows virtual machine.</p><button class="opener" type="button" id="dl2-b" data-open="dl2" aria-labelledby="dl2-b l2-t" data-i18n="tool.open">See the detail</button></li>
+      <li><h3 id="l3-t">Master Migrator</h3><p class="tag" data-i18n="l3.l">Product in progress</p><p data-i18n="l3.d">Master data migration to Oracle Fusion Cloud ERP, packaged as a product: public site, client portal and docs.</p><button class="opener" type="button" id="dl3-b" data-open="dl3" aria-labelledby="dl3-b l3-t" data-i18n="tool.open">See the detail</button></li>
+      <li><h3 id="l4-t">Pulso</h3><p class="tag" data-i18n="l4.l">For me, on my own machine</p><p data-i18n="l4.d">One app for money, training and Garmin health data, which opens like a native app on every device.</p><button class="opener" type="button" id="dl4-b" data-open="dl4" aria-labelledby="dl4-b l4-t" data-i18n="tool.open">See the detail</button></li>
+    </ul>
+  </div>
+<dialog class="sheet" id="dl1" aria-labelledby="dl1-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Own project, desktop app, early release</p>
+      <h2 id="dl1-t">The SQL client I wanted at 02:00</h2>
+      <p>Day-to-day data work jumps between a SQL client, a terminal for dbt and Git. SingularityDB puts the three in one window, with the habits of DBeaver and a few guard rails that are easy to forget when you're tired and the connection says PROD.</p>
+      <figure>
+        <img class="claro" src="img/singularitydb-hero-light.jpg" alt="SingularityDB: SQL editor, results grid and query history" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-hero-dark.jpg" alt="SingularityDB: SQL editor, results grid and query history" width="1440" height="900" loading="lazy">
+      </figure>
+      <h3>What it does</h3>
+      <ul>
+        <li><strong>PostgreSQL first</strong>, plus MySQL / MariaDB, Oracle, SQL Server (beta), DuckDB and SQLite</li>
+        <li><strong>Oracle Fusion as plain SQL</strong>: read-only, through a BI Publisher report the app can create for you, with the BI Publisher catalog to browse and run data models</li>
+        <li><strong>dbt in its own window</strong>: live status for every model and test, lineage down to the column, saved jobs and Git</li>
+        <li><strong>Production is read-only</strong> until you unlock it for ten minutes, enforced by the server; writes can be dry-run inside <code>BEGIN … ROLLBACK</code>; an <code>UPDATE</code> with no <code>WHERE</code> asks first</li>
+        <li><strong>Export anywhere</strong>: CSV, real <code>.xlsx</code>, JSON, SQL — or straight into a table on another connection (PostgreSQL → DuckDB)</li>
+        <li><strong>One script, several connections</strong>: a combined result, and a confirmation for each production one</li>
+        <li><strong>Local history</strong>: compare any script with its earlier versions and restore them</li>
+        <li><strong>No starting over</strong>: opens DBeaver projects in place, and shares connections through the project folder without ever sharing passwords</li>
+        <li><strong>Local first</strong>: no account, no telemetry, no cloud service</li>
+      </ul>
+      <figure>
+        <img class="claro" src="img/singularitydb-prod-guardrails-light.jpg" alt="A write on a production connection, blocked until it is unlocked" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-prod-guardrails-dark.jpg" alt="A write on a production connection, blocked until it is unlocked" width="1440" height="900" loading="lazy">
+        <figcaption>A write on a production connection waits until you unlock it.</figcaption>
+      </figure>
+      <p class="quote">Production should stay read-only until you prove you meant it.</p>
+      <h3>Under the hood</h3>
+      <p>Tauri desktop shell, React and TypeScript, and a small local Node service. macOS and Windows builds, released through GitHub Actions with in-app updates.</p>
+      <figure>
+        <img class="claro" src="img/singularitydb-dbt-run-light.jpg" alt="The dbt window: explorer, editor and a live run" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-dbt-run-dark.jpg" alt="The dbt window: explorer, editor and a live run" width="1440" height="900" loading="lazy">
+        <figcaption>dbt in its own window, on the public jaffle_shop sample project. All screenshots use invented data.</figcaption>
+      </figure>
+      <p><a href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a> (macOS Apple silicon · Windows x64)</p>
+      <p class="tag">TypeScript, Tauri, React, PostgreSQL, Oracle, DuckDB, dbt</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Proyecto propio, app de escritorio, primeras versiones</p>
+      <h2 id="dl1-te">El cliente SQL que quería tener a las 02:00</h2>
+      <p>El trabajo diario con datos va saltando entre un cliente SQL, una terminal para dbt y Git. SingularityDB junta los tres en una ventana, con las costumbres de DBeaver y unas cuantas protecciones que se olvidan fácilmente cuando tienes sueño y la conexión pone PROD.</p>
+      <figure>
+        <img class="claro" src="img/singularitydb-hero-light.jpg" alt="SingularityDB: editor SQL, tabla de resultados e historial de consultas" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-hero-dark.jpg" alt="SingularityDB: editor SQL, tabla de resultados e historial de consultas" width="1440" height="900" loading="lazy">
+      </figure>
+      <h3>Qué hace</h3>
+      <ul>
+        <li><strong>PostgreSQL primero</strong>, además de MySQL / MariaDB, Oracle, SQL Server (beta), DuckDB y SQLite</li>
+        <li><strong>Oracle Fusion con SQL normal</strong>: solo lectura, a través de un informe de BI Publisher que la app puede crear por ti, y con el catálogo de BI Publisher para explorar y ejecutar data models</li>
+        <li><strong>dbt en su propia ventana</strong>: estado en directo de cada modelo y cada test, linaje hasta la columna, jobs guardados y Git</li>
+        <li><strong>Producción en solo lectura</strong> hasta que la desbloqueas durante diez minutos, y es el servidor quien lo impone; las escrituras se pueden probar dentro de <code>BEGIN … ROLLBACK</code>; un <code>UPDATE</code> sin <code>WHERE</code> pregunta antes</li>
+        <li><strong>Exporta a donde quieras</strong>: CSV, <code>.xlsx</code> de verdad, JSON, SQL o directamente a una tabla de otra conexión (PostgreSQL → DuckDB)</li>
+        <li><strong>Un script, varias conexiones</strong>: un resultado combinado y una confirmación por cada una de producción</li>
+        <li><strong>Historial local</strong>: compara cualquier script con sus versiones anteriores y recupéralas</li>
+        <li><strong>Sin empezar de cero</strong>: abre los proyectos de DBeaver donde están y comparte las conexiones por la carpeta del proyecto, nunca las contraseñas</li>
+        <li><strong>Todo en local</strong>: sin cuenta, sin telemetría, sin servicio en la nube</li>
+      </ul>
+      <figure>
+        <img class="claro" src="img/singularitydb-prod-guardrails-light.jpg" alt="Una escritura en una conexión de producción, bloqueada hasta que se desbloquea" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-prod-guardrails-dark.jpg" alt="Una escritura en una conexión de producción, bloqueada hasta que se desbloquea" width="1440" height="900" loading="lazy">
+        <figcaption>Una escritura en producción espera hasta que desbloqueas la conexión.</figcaption>
+      </figure>
+      <p class="quote">Producción debería seguir en solo lectura hasta que demuestres que iba en serio.</p>
+      <h3>Por dentro</h3>
+      <p>App de escritorio en Tauri, React y TypeScript, y un pequeño servicio local en Node. Versiones para macOS y Windows, publicadas con GitHub Actions y con actualizaciones desde la propia app.</p>
+      <figure>
+        <img class="claro" src="img/singularitydb-dbt-run-light.jpg" alt="La ventana de dbt: explorador, editor y una ejecución en directo" width="1440" height="900" loading="lazy">
+        <img class="oscuro" src="img/singularitydb-dbt-run-dark.jpg" alt="La ventana de dbt: explorador, editor y una ejecución en directo" width="1440" height="900" loading="lazy">
+        <figcaption>dbt en su propia ventana, con jaffle_shop, el proyecto público de ejemplo. Todas las capturas usan datos inventados.</figcaption>
+      </figure>
+      <p><a href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" target="_blank" rel="noopener">Descargar la última versión</a> (macOS Apple silicon · Windows x64)</p>
+      <p class="tag">TypeScript, Tauri, React, PostgreSQL, Oracle, DuckDB, dbt</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="dl2" aria-labelledby="dl2-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Own project, macOS tooling, unofficial</p>
+      <h2 id="dl2-t">BI Publisher templates, without a Windows VM</h2>
+      <p>Oracle's Template Builder for Word only exists on Windows, so anyone on a Mac working on an Oracle Fusion project keeps a virtual machine around just to preview a report. But the engine behind that preview is Java, and Java runs on a Mac.</p>
+      <h3>What you get</h3>
+      <ul>
+        <li><strong>Template Viewer.app</strong>: Oracle's own viewer in your Applications folder, with a modern macOS look: template + XML in, PDF, HTML, Excel or Word out</li>
+        <li><strong><code>bip-preview</code></strong>: one command from template to opened output, handy while editing in Word for Mac</li>
+        <li><strong><code>bip-fields</code></strong>: the fields and repeating groups of an XML file, as ready-to-paste tags</li>
+        <li><strong><code>bip-check</code></strong>: catches open quotes, unclosed <code>for-each</code>/<code>if</code> blocks and fields that aren't in the XML, with suggestions</li>
+        <li><strong>Finder Quick Action</strong>: right-click an <code>.rtf</code> and preview it</li>
+      </ul>
+      <h3>The careful part</h3>
+      <p>It ships no Oracle software. The installer works from the user's own licensed download of Publisher Desktop, at run time, on their own Mac, and never changes or redistributes Oracle's files. The licensing is spelled out up front, not in a footnote.</p>
+      <p class="tag">Java, Shell, macOS, BI Publisher, Oracle Fusion</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Proyecto propio, herramientas de macOS, no oficial</p>
+      <h2 id="dl2-te">Plantillas de BI Publisher, sin máquina virtual de Windows</h2>
+      <p>El Template Builder de Oracle para Word solo existe en Windows, así que quien trabaja con un Mac en un proyecto de Oracle Fusion mantiene una máquina virtual solo para previsualizar un informe. Pero el motor que hay detrás de esa vista previa es Java, y Java funciona en un Mac.</p>
+      <h3>Qué incluye</h3>
+      <ul>
+        <li><strong>Template Viewer.app</strong>: el visor de Oracle en tu carpeta de Aplicaciones, con aspecto de macOS actual; entran la plantilla y el XML, sale un PDF, HTML, Excel o Word</li>
+        <li><strong><code>bip-preview</code></strong>: un solo comando de la plantilla al resultado abierto, práctico mientras editas en Word para Mac</li>
+        <li><strong><code>bip-fields</code></strong>: los campos y grupos repetidos de un XML, como etiquetas listas para pegar</li>
+        <li><strong><code>bip-check</code></strong>: detecta comillas abiertas, bloques <code>for-each</code>/<code>if</code> sin cerrar y campos que no están en el XML, con sugerencias</li>
+        <li><strong>Acción rápida del Finder</strong>: clic derecho en un <code>.rtf</code> y lo previsualizas</li>
+      </ul>
+      <h3>La parte delicada</h3>
+      <p>No incluye software de Oracle. El instalador trabaja con la descarga de Publisher Desktop que cada usuario tiene con su propia licencia, en el momento de instalar y en su propio Mac, y nunca modifica ni redistribuye los ficheros de Oracle. La licencia se explica al principio, no en una nota al pie.</p>
+      <p class="tag">Java, Shell, macOS, BI Publisher, Oracle Fusion</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="dl3" aria-labelledby="dl3-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Own project, web product, in progress</p>
+      <h2 id="dl3-t">The migration tooling, as a product</h2>
+      <p>The loaders behind <em>Loads that explain the error</em> kept getting picked up on rollout after rollout. Master Migrator is the step after that: a product for migrating master data into Oracle Fusion Cloud ERP. Customers first, then suppliers and items.</p>
+      <h3>What's there so far</h3>
+      <ul>
+        <li>A bilingual public site, a client portal with per-client configuration and guides, and legal pages</li>
+        <li>Share cards and a one-pager PDF generated from the site itself</li>
+        <li>CI, technical SEO and a private preview for remote viewers</li>
+        <li>Deployable on Render or on a plain VPS</li>
+      </ul>
+      <h3>Next</h3>
+      <p>The console that runs the migrations themselves, with the same rules as the client work: validate before loading, keep a ledger, rerun safely.</p>
+      <p class="tag">Django, HTMX, PostgreSQL, Python, Oracle Fusion</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Proyecto propio, producto web, en curso</p>
+      <h2 id="dl3-te">Las herramientas de migración, como producto</h2>
+      <p>Las cargas que hay detrás de <em>Cargas que explican el error</em> se han ido reutilizando de una implantación a otra. Master Migrator es el paso siguiente: un producto para migrar datos maestros a Oracle Fusion Cloud ERP. Primero clientes, después proveedores y artículos.</p>
+      <h3>Lo que ya hay</h3>
+      <ul>
+        <li>Una web pública bilingüe, un portal con configuración y guías para cada cliente, y las páginas legales</li>
+        <li>Imágenes para compartir y un PDF de una página, generados desde la propia web</li>
+        <li>CI, SEO técnico y una vista previa privada para enseñarla a distancia</li>
+        <li>Se puede desplegar en Render o en un VPS normal</li>
+      </ul>
+      <h3>Lo siguiente</h3>
+      <p>La consola que ejecuta las migraciones, con las mismas reglas que en los proyectos de cliente: validar antes de cargar, llevar un registro y poder repetir sin riesgo.</p>
+      <p class="tag">Django, HTMX, PostgreSQL, Python, Oracle Fusion</p>
+      </div>
+  </div>
+</dialog>
+<dialog class="sheet" id="dl4" aria-labelledby="dl4-t" closedby="any">
+  <form method="dialog"><button class="tool sheet-x" aria-label="Close" data-i18n-label="case.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="sheet-body">
+      <div lang="en">
+      <p class="tag">Own project, personal app, local-first</p>
+      <h2 id="dl4-t">Money, training and sleep, on my own machine</h2>
+      <p>I wanted one place for spending, gym sessions and Garmin data, without handing any of it to yet another subscription. Pulso lives on a laptop, and every device opens it as an app: a window on the Mac, an icon on the iPhone home screen, a private Tailscale address when I'm away from home.</p>
+      <h3>What it does</h3>
+      <ul>
+        <li><strong>Money</strong>: quick entry that understands "12,50 mercadona ayer", fixed / flexible / non-monthly budgets, and a bank statement import with no duplicates and automatic categories</li>
+        <li><strong>Training</strong>: routines, live workout logging, warm-ups and supersets, records as they happen; runs, rides and swims from Garmin with splits, heart-rate zones and race predictions</li>
+        <li><strong>Health</strong>: sleep stages, HRV, resting heart rate, Body Battery, and a daily "push or take it easy" call from the data</li>
+      </ul>
+      <h3>Same habits as at work</h3>
+      <p>One SQLite file as the single source of truth, a backup every day, and a documented schema I can ask questions of. Nothing leaves the house.</p>
+      <p class="tag">FastAPI, React, TypeScript, SQLite, PWA</p>
+      </div>
+      <div lang="es">
+      <p class="tag">Proyecto propio, app personal, en local</p>
+      <h2 id="dl4-te">Dinero, entreno y sueño, en mi propio ordenador</h2>
+      <p>Quería un solo sitio para los gastos, el gimnasio y los datos de Garmin, sin entregárselos a otra suscripción más. Pulso vive en un portátil y cada dispositivo la abre como una app: una ventana en el Mac, un icono en la pantalla de inicio del iPhone y una dirección privada de Tailscale cuando estoy fuera de casa.</p>
+      <h3>Qué hace</h3>
+      <ul>
+        <li><strong>Dinero</strong>: entrada rápida que entiende «12,50 mercadona ayer», presupuestos fijos, flexibles y no mensuales, e importación de extractos del banco sin duplicados y con categorías automáticas</li>
+        <li><strong>Entreno</strong>: rutinas, registro del entreno en directo, calentamientos y superseries, y récords en el momento; carreras, salidas en bici y natación desde Garmin, con parciales, zonas de frecuencia cardiaca y predicciones de carrera</li>
+        <li><strong>Salud</strong>: fases del sueño, HRV, frecuencia cardiaca en reposo, Body Battery y un «aprieta» o «afloja» diario que sale de los datos</li>
+      </ul>
+      <h3>Las mismas costumbres que en el trabajo</h3>
+      <p>Un fichero SQLite como única fuente de verdad, una copia de seguridad diaria y un esquema documentado al que puedo hacerle preguntas. Nada sale de casa.</p>
+      <p class="tag">FastAPI, React, TypeScript, SQLite, PWA</p>
+      </div>
+  </div>
+</dialog>
+</section>
+
+<section class="sec wrap" id="experience">
+  <div class="intro"><h2 data-i18n="exp.title">Same house, growing scope.</h2><p class="lede" data-i18n="exp.lede">At Timestamp España since 2022.</p></div>
+  <ol class="cups jobs">
+    <li>
+      <img class="claro" src="img/cafe/puesto1.webp" width="560" height="640" alt="A small cup of black coffee" data-i18n-alt="j1.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/puesto1-oscuro.webp" width="560" height="640" alt="A small cup of black coffee" data-i18n-alt="j1.alt" loading="lazy">
+      <div><h3>Technical Consultant</h3><p class="tag" data-i18n="j1.f">2022 to 2023</p><p data-i18n="j1.d">Requirements, SQL and understanding each client's data before touching it.</p></div>
+    </li>
+    <li>
+      <img class="claro" src="img/cafe/puesto2.webp" width="560" height="640" alt="A medium cup of coffee" data-i18n-alt="j2.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/puesto2-oscuro.webp" width="560" height="640" alt="A medium cup of coffee" data-i18n-alt="j2.alt" loading="lazy">
+      <div><h3>Data Engineer</h3><p class="tag" data-i18n="j2.f">2023 to 2025</p><p data-i18n="j2.d">Pipelines, models and dashboards for finance, warehouse and logistics.</p></div>
+    </li>
+    <li>
+      <img class="claro" src="img/cafe/puesto3.webp" width="560" height="640" alt="A large blue cup of latte" data-i18n-alt="j3.alt" loading="lazy">
+      <img class="oscuro" src="img/cafe/puesto3-oscuro.webp" width="560" height="640" alt="A large blue cup of latte" data-i18n-alt="j3.alt" loading="lazy">
+      <div><h3>Senior Data Engineer Consultant</h3><p class="tag" data-i18n="j3.f">Since March 2025</p><p data-i18n="j3.d">Architecture and delivery on client projects, leading a small team.</p></div>
+    </li>
+  </ol>
+  <p class="before" data-i18n="exp.before">Before that, in 2021, web development at Geprom Connecting Industries, part of Telefónica Tech.</p>
+</section>
+
+<section class="sec tinted" id="how">
+  <div class="wrap">
+    <div class="intro"><h2 data-i18n="how.title">How I work</h2><p class="lede" data-i18n="how.lede">The technical part is rarely what makes a project go well or badly.</p></div>
+    <ul class="ways">
+      <li><h3 data-i18n="h1.t">I lead, and I still build</h3><p data-i18n="h1.d">I run small teams without leaving the code. Reviewing someone else's model and shipping my own in the same week keeps my standards honest.</p></li>
+      <li><h3 data-i18n="h2.t">I translate both ways</h3><p data-i18n="h2.d">I talk to finance, to IT and to a client's management. I can say the same thing three ways without changing what's true.</p></li>
+      <li><h3 data-i18n="h3.t">I'd rather hear no early</h3><p data-i18n="h3.d">I design the solution, present it and defend it in front of the group. If it's the wrong call, I want to know before it turns into three sprints.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============ LAB (own projects) ============ -->
-<section class="section reveal" id="lab">
+</main>
+
+<footer class="contact" id="contact">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="lab.title">Built<br>after hours</h2>
-      <p class="lede" data-i18n="lab.lede">Tools I build when the day job shows me something missing. Three of them came straight out of client work; the fourth is for me.</p>
-    </div>
-
-    <div class="cards cards-2">
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="l1.l1">Desktop app</span><span class="label" data-i18n="l1.l2">Released</span></div>
-        <h3 class="h3">SingularityDB</h3>
-        <p data-i18n="l1.d">A SQL client with dbt and Git built in, and guard rails that make production hard to break by accident.</p>
-        <div class="card-actions">
-          <button class="card-more" data-detail="dl1" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-          <a class="card-dl" href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" target="_blank" rel="noopener"><span data-i18n="l1.dl">Download</span> <span class="arrow">↓</span></a>
-        </div>
-        <div class="detail" id="dl1">
-          <span class="label">Own project · Desktop app · Early release</span>
-          <h2>The SQL client I wanted at 02:00</h2>
-          <p>Day-to-day data work jumps between a SQL client, a terminal for dbt and Git. SingularityDB puts the three in one window, with the habits of DBeaver and a few guard rails that are easy to forget when you're tired and the connection says PROD.</p>
-          <figure class="shot">
-            <img class="shot-light" src="img/singularitydb-hero-light.jpg" alt="SingularityDB: SQL editor, results grid and query history" width="1440" height="900" loading="lazy">
-            <img class="shot-dark" src="img/singularitydb-hero-dark.jpg" alt="SingularityDB: SQL editor, results grid and query history" width="1440" height="900" loading="lazy">
-          </figure>
-          <h4>What it does</h4>
-          <ul>
-            <li><strong>PostgreSQL first</strong>, plus MySQL / MariaDB, Oracle, SQL Server (beta), DuckDB and SQLite</li>
-            <li><strong>Oracle Fusion as plain SQL</strong>: read-only, through a BI Publisher report the app can create for you, with the BI Publisher catalog to browse and run data models</li>
-            <li><strong>dbt in its own window</strong>: live status for every model and test, lineage down to the column, saved jobs and Git</li>
-            <li><strong>Production is read-only</strong> until you unlock it for ten minutes, enforced by the server; writes can be dry-run inside <code>BEGIN … ROLLBACK</code>; an <code>UPDATE</code> with no <code>WHERE</code> asks first</li>
-            <li><strong>Export anywhere</strong>: CSV, real <code>.xlsx</code>, JSON, SQL — or straight into a table on another connection (PostgreSQL → DuckDB)</li>
-            <li><strong>One script, several connections</strong>: a combined result, and a confirmation for each production one</li>
-            <li><strong>Local history</strong>: compare any script with its earlier versions and restore them</li>
-            <li><strong>No starting over</strong>: opens DBeaver projects in place, and shares connections through the project folder without ever sharing passwords</li>
-            <li><strong>Local first</strong>: no account, no telemetry, no cloud service</li>
-          </ul>
-          <figure class="shot">
-            <img class="shot-light" src="img/singularitydb-prod-guardrails-light.jpg" alt="A write on a production connection, blocked until it is unlocked" loading="lazy">
-            <img class="shot-dark" src="img/singularitydb-prod-guardrails-dark.jpg" alt="A write on a production connection, blocked until it is unlocked" loading="lazy">
-            <figcaption>A write on a production connection waits until you unlock it.</figcaption>
-          </figure>
-          <div class="pullquote">Production should stay read-only until you prove you meant it.</div>
-          <h4>Under the hood</h4>
-          <p>Tauri desktop shell, React and TypeScript, and a small local Node service. macOS and Windows builds, released through GitHub Actions with in-app updates.</p>
-          <figure class="shot">
-            <img class="shot-light" src="img/singularitydb-dbt-run-light.jpg" alt="The dbt window: explorer, editor and a live run" loading="lazy">
-            <img class="shot-dark" src="img/singularitydb-dbt-run-dark.jpg" alt="The dbt window: explorer, editor and a live run" loading="lazy">
-            <figcaption>dbt in its own window, on the public jaffle_shop sample project. All screenshots use invented data.</figcaption>
-          </figure>
-          <p><a href="https://github.com/marctalaban/SingularityDB-releases/releases/latest" target="_blank" rel="noopener">Download the latest release →</a> (macOS Apple silicon · Windows x64)</p>
-          <div class="tags"><span class="tag hot">TypeScript</span><span class="tag">Tauri</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">DuckDB</span><span class="tag">dbt</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="l2.l1">macOS tooling</span><span class="label" data-i18n="l2.l2">Unofficial</span></div>
-        <h3 class="h3" data-i18n="l2.t">Publisher templates on a Mac</h3>
-        <p data-i18n="l2.d">Design and preview Oracle BI Publisher RTF templates natively on macOS. No Windows virtual machine.</p>
-        <button class="card-more" data-detail="dl2" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="dl2">
-          <span class="label">Own project · macOS tooling · Unofficial</span>
-          <h2>BI Publisher templates, without a Windows VM</h2>
-          <p>Oracle's Template Builder for Word only exists on Windows, so anyone on a Mac working on an Oracle Fusion project keeps a virtual machine around just to preview a report. But the engine behind that preview is Java, and Java runs on a Mac.</p>
-          <h4>What you get</h4>
-          <ul>
-            <li><strong>Template Viewer.app</strong>: Oracle's own viewer in your Applications folder, with a modern macOS look: template + XML in, PDF, HTML, Excel or Word out</li>
-            <li><strong><code>bip-preview</code></strong>: one command from template to opened output, handy while editing in Word for Mac</li>
-            <li><strong><code>bip-fields</code></strong>: the fields and repeating groups of an XML file, as ready-to-paste tags</li>
-            <li><strong><code>bip-check</code></strong>: catches open quotes, unclosed <code>for-each</code>/<code>if</code> blocks and fields that aren't in the XML, with suggestions</li>
-            <li><strong>Finder Quick Action</strong>: right-click an <code>.rtf</code> and preview it</li>
-          </ul>
-          <h4>The careful part</h4>
-          <p>It ships no Oracle software. The installer works from the user's own licensed download of Publisher Desktop, at run time, on their own Mac, and never changes or redistributes Oracle's files. The licensing is spelled out up front, not in a footnote.</p>
-          <div class="tags"><span class="tag hot">Java</span><span class="tag">Shell</span><span class="tag">macOS</span><span class="tag">BI Publisher</span><span class="tag">Oracle Fusion</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="l3.l1">Product</span><span class="label" data-i18n="l3.l2">In progress</span></div>
-        <h3 class="h3">Master Migrator</h3>
-        <p data-i18n="l3.d">Master data migration to Oracle Fusion Cloud ERP, packaged as a product: public site, client portal and docs.</p>
-        <button class="card-more" data-detail="dl3" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="dl3">
-          <span class="label">Own project · Web product · In progress</span>
-          <h2>The migration tooling, as a product</h2>
-          <p>The loaders behind <em>Replacing the standard loaders</em> kept getting picked up on rollout after rollout. Master Migrator is the step after that: a product for migrating master data into Oracle Fusion Cloud ERP. Customers first, then suppliers and items.</p>
-          <h4>What's there so far</h4>
-          <ul>
-            <li>A bilingual public site, a client portal with per-client configuration and guides, and legal pages</li>
-            <li>Share cards and a one-pager PDF generated from the site itself</li>
-            <li>CI, technical SEO and a private preview for remote viewers</li>
-            <li>Deployable on Render or on a plain VPS</li>
-          </ul>
-          <h4>Next</h4>
-          <p>The console that runs the migrations themselves, with the same rules as the client work: validate before loading, keep a ledger, rerun safely.</p>
-          <div class="tags"><span class="tag hot">Django</span><span class="tag">HTMX</span><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">Oracle Fusion</span></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top"><span class="label" data-i18n="l4.l1">Personal</span><span class="label" data-i18n="l4.l2">Local-first</span></div>
-        <h3 class="h3">Pulso</h3>
-        <p data-i18n="l4.d">One app for money, training and Garmin health data. It runs on my own machine and opens like a native app on every device.</p>
-        <button class="card-more" data-detail="dl4" type="button" data-i18n-html="card.more">Read the detail <span class="arrow">→</span></button>
-        <div class="detail" id="dl4">
-          <span class="label">Own project · Personal app · Local-first</span>
-          <h2>Money, training and sleep, on my own machine</h2>
-          <p>I wanted one place for spending, gym sessions and Garmin data, without handing any of it to yet another subscription. Pulso lives on a laptop, and every device opens it as an app: a window on the Mac, an icon on the iPhone home screen, a private Tailscale address when I'm away from home.</p>
-          <h4>What it does</h4>
-          <ul>
-            <li><strong>Money</strong>: quick entry that understands "12,50 mercadona ayer", fixed / flexible / non-monthly budgets, and a bank statement import with no duplicates and automatic categories</li>
-            <li><strong>Training</strong>: routines, live workout logging, warm-ups and supersets, records as they happen; runs, rides and swims from Garmin with splits, heart-rate zones and race predictions</li>
-            <li><strong>Health</strong>: sleep stages, HRV, resting heart rate, Body Battery, and a daily "push or take it easy" call from the data</li>
-          </ul>
-          <h4>Same habits as at work</h4>
-          <p>One SQLite file as the single source of truth, a backup every day, and a documented schema I can ask questions of. Nothing leaves the house.</p>
-          <div class="tags"><span class="tag hot">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">PWA</span></div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ STACK ============ -->
-<section class="section reveal" id="stack">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="stack.title">Stack,<br>by layer</h2>
-      <p class="lede" data-i18n="stack.lede">Grouped the way the warehouse is. The ones in colour are where I'd call myself dangerous.</p>
-    </div>
-    <div class="layers">
-      <div class="layer bronze">
-        <span class="label">01 — Bronze</span>
-        <h3 class="h3" data-i18n="stack.bronze.h">Land it</h3>
-        <p class="what" data-i18n="stack.bronze.w">Raw source data, unchanged, with lineage kept.</p>
-        <ul>
-          <li><strong>Python</strong><span class="sub">pandas · requests · zeep</span></li>
-          <li>Oracle Fusion · BI Publisher</li>
-          <li>REST &amp; SOAP integrations</li>
-          <li>Navision · Sage · NetSuite</li>
-        </ul>
-      </div>
-      <div class="layer silver">
-        <span class="label">02 — Silver</span>
-        <h3 class="h3" data-i18n="stack.silver.h">Model it</h3>
-        <p class="what" data-i18n="stack.silver.w">Cleaned, conformed, tested, incremental.</p>
-        <ul>
-          <li><strong>dbt Core &amp; Cloud</strong><span class="sub">Jinja macros · tests · docs</span></li>
-          <li><strong>PostgreSQL</strong><span class="sub">tuning · indexes · EXPLAIN</span></li>
-          <li>Advanced SQL · window functions</li>
-          <li>Star schemas · facts &amp; dimensions</li>
-        </ul>
-      </div>
-      <div class="layer gold">
-        <span class="label">03 — Gold</span>
-        <h3 class="h3" data-i18n="stack.gold.h">Serve it</h3>
-        <p class="what" data-i18n="stack.gold.w">What the business opens on Monday.</p>
-        <ul>
-          <li><strong>Power BI</strong><span class="sub">DAX · .pbip in Git</span></li>
-          <li>OTBI · BI Publisher</li>
-          <li>Jedox · planning &amp; forecast</li>
-          <li>Scheduled extracts</li>
-        </ul>
-      </div>
-      <div class="layer plat">
-        <span class="label">04 — Platform</span>
-        <h3 class="h3" data-i18n="stack.plat.h">Run it</h3>
-        <p class="what" data-i18n="stack.plat.w">Where it lives and who gets paged.</p>
-        <ul>
-          <li><strong>Linux &amp; shell</strong><span class="sub">cron · systemd · logs</span></li>
-          <li>Azure · Google Cloud</li>
-          <li>Git · environments · GitHub Actions</li>
-          <li>Power Automate · SharePoint</li>
-          <li>Django · FastAPI · Tauri + React</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WAYS OF WORKING ============ -->
-<section class="section reveal">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="how.title">How I<br>work</h2>
-      <p class="lede" data-i18n="how.lede">The technical part is rarely what makes a project succeed or fail.</p>
-    </div>
-    <div class="notes">
-      <div class="note">
-        <div class="note-rule" style="background:var(--clay)"></div>
-        <h3 class="h3" data-i18n="how.n1.h">I lead, and I still build</h3>
-        <p data-i18n="how.n1.p">I run small teams without leaving the codebase. Reviewing someone's model and shipping my own in the same week keeps the standards I ask for honest.</p>
-      </div>
-      <div class="note">
-        <div class="note-rule" style="background:var(--klein)"></div>
-        <h3 class="h3" data-i18n="how.n2.h">I translate in both directions</h3>
-        <p data-i18n="how.n2.p">Comfortable in a room with finance, with IT, and with a client's management — and able to say the same thing three different ways without changing what's true.</p>
-      </div>
-      <div class="note">
-        <div class="note-rule" style="background:var(--saffron)"></div>
-        <h3 class="h3" data-i18n="how.n3.h">I'd rather be told no early</h3>
-        <p data-i18n="how.n3.p">I design the solution, present it, and defend it in front of the group. If it's the wrong call, I want that established before it becomes three sprints of work.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section class="section reveal" id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" data-i18n-html="exp.title">Where<br>I've been</h2>
-      <p class="lede" data-i18n="exp.lede">Consulting since 2022, same house, growing scope.</p>
-    </div>
-    <div class="work">
-      <article class="job">
-        <div><span class="label" data-i18n="exp.j1.date">Mar 2025 — Present</span></div>
-        <div><h3 class="h3" data-i18n="exp.j1.t">Senior Data Engineer Consultant</h3><p>Timestamp España · Castelldefels</p></div>
-        <p data-i18n="exp.j1.d">Data architecture and delivery across client projects: migrations, dbt warehouses, forecasting and reporting. Leading a small team and owning the technical conversation with stakeholders.</p>
-      </article>
-      <article class="job">
-        <div><span class="label">Mar 2023 — Mar 2025</span></div>
-        <div><h3 class="h3" data-i18n="exp.j2.t">Data Engineer &amp; Technical Programmer</h3><p>Timestamp España · Castelldefels</p></div>
-        <p data-i18n="exp.j2.d">Built out the pipelines, models and dashboards behind finance, AP/AR, warehouse and logistics. Where most of the Oracle, Navision and Power BI mileage came from.</p>
-      </article>
-      <article class="job">
-        <div><span class="label">Sep 2022 — Mar 2023</span></div>
-        <div><h3 class="h3" data-i18n="exp.j3.t">Technical Consultant</h3><p>Timestamp España · Castelldefels</p></div>
-        <p data-i18n="exp.j3.d">Requirements, SQL, and the unglamorous work of learning how each client's data actually behaves before touching it.</p>
-      </article>
-      <article class="job">
-        <div><span class="label">2021</span></div>
-        <div><h3 class="h3" data-i18n="exp.j4.t">Web Designer / Programmer</h3><p>Geprom Connecting Industries — part of Telefónica Tech</p></div>
-        <p data-i18n="exp.j4.d">Front-end and web development in an industrial connectivity environment. The reason this page is hand-written rather than dragged together in a builder.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <span class="label" data-i18n="ct.hello">Say hello</span>
-    <div><a class="contact-mail" href="mailto:mrctalaban@gmail.com">mrctalaban@<wbr>gmail.com</a></div>
-
     <div class="contact-grid">
-      <div class="contact-side">
-        <h4 data-i18n="ct.h4">Or just use this</h4>
-        <p class="muted" data-i18n="ct.p">Tell me what you're trying to fix and roughly when. I answer everything that isn't a recruiter template.</p>
-        <p style="margin-top:22px"><a href="https://www.linkedin.com/in/marctalaban" target="_blank" rel="noopener">linkedin.com/in/marctalaban</a></p>
-        <p class="muted" data-i18n="ct.loc">Sant Boi de Llobregat, Barcelona</p>
-        <p class="muted" data-i18n="ct.langs">Working in Catalan, Spanish and English</p>
+      <div>
+        <h2 class="big" data-i18n="ct.title">Shall we get a coffee?</h2>
+        <p data-i18n="ct.p">Tell me which number doesn't add up and I'll tell you where I would start.</p>
+        <div class="actions">
+          <a class="btn btn-cream" href="mailto:mrctalaban@gmail.com">mrctalaban@gmail.com</a>
+          <a class="link" href="https://www.linkedin.com/in/marctalaban">LinkedIn</a>
+          <a class="link" href="https://github.com/marctalaban">GitHub</a>
+        </div>
+        <img src="img/cafe/contacto.webp" width="1120" height="840" alt="Two coffees on their saucers, one black and one latte, seen from above" data-i18n-alt="ct.alt" loading="lazy">
       </div>
-
-      <form id="contactForm" novalidate>
-        <div class="form-row">
-          <div class="field" data-field="name">
-            <label for="f-name" data-i18n="f.name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <span class="err" id="err-name" aria-live="polite"></span>
-          </div>
-          <div class="field" data-field="email">
-            <label for="f-email" data-i18n="f.email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
-            <span class="err" id="err-email" aria-live="polite"></span>
-          </div>
-        </div>
-        <div class="field" data-field="subject">
-          <label for="f-subject" data-i18n="f.subject">What's it about</label>
-          <input id="f-subject" name="subject" type="text" placeholder="Migration, warehouse, forecasting, other" data-i18n-ph="f.subjectph" aria-describedby="err-subject">
-          <span class="err" id="err-subject" aria-live="polite"></span>
-        </div>
-        <div class="field" data-field="message">
-          <label for="f-message" data-i18n="f.message">Message</label>
-          <textarea id="f-message" name="message" required aria-describedby="err-message"></textarea>
-          <span class="err" id="err-message" aria-live="polite"></span>
-        </div>
-        <div class="hp"><label for="f-company">Company (leave empty)</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" type="submit" id="submitBtn" data-i18n="f.send">Send message</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <form class="order" id="orderForm">
+        <h3 data-i18n="f.title">Your order</h3>
+        <fieldset>
+          <legend data-i18n="f.topic">What can I get you?</legend>
+          <label><input type="radio" name="topic" checked><span data-i18n="f.o1">A migration</span></label>
+          <label><input type="radio" name="topic"><span data-i18n="f.o2">A warehouse</span></label>
+          <label><input type="radio" name="topic"><span data-i18n="f.o3">A forecast</span></label>
+          <label><input type="radio" name="topic"><span data-i18n="f.o4">A report that doesn't add up</span></label>
+          <label><input type="radio" name="topic"><span data-i18n="f.o5">Something else</span></label>
+        </fieldset>
+        <label class="field"><span data-i18n="f.name">Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span data-i18n="f.msg">What's going on</span><textarea name="message" rows="4" required></textarea></label>
+        <button class="btn" type="submit" data-i18n="f.send">Prepare the email</button>
+        <p class="order-note" id="orderNote" role="status" data-i18n="f.note">It opens in your mail app, already written. You press send, and this site keeps nothing.</p>
       </form>
     </div>
-
-    <footer>
-      <span>Marc Talabán © 2026</span>
-      <span><button type="button" id="eggBtn" data-i18n="footer.egg">There's a note in the source</button></span>
-    </footer>
+    <div class="foot">
+      <span data-i18n="ct.langs">Barcelona. I work in Catalan, Spanish and English.</span>
+      <span class="egg"><span id="eggNote" role="status"></span><button class="link" type="button" id="eggBtn" data-i18n="egg.btn">Print a receipt in the console</button></span>
+    </div>
   </div>
-</section>
-
-<dialog class="sheet" id="sheet" aria-label="Project detail">
-  <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">✕</button>
-  <div class="sheet-inner" id="sheetInner"></div>
-</dialog>
+</footer>
 
 </body>
 </html>
